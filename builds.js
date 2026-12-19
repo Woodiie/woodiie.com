@@ -6,52 +6,83 @@
 //  note    – small text on the card: server address, who it was for,
 //            a short description… ("" for none)
 //  tags    – small labels on the card, e.g. ["Spawn", "Interior"]
+//  glow    – colour of the card's glow as "red, green, blue" (0–255),
+//            picked from the screenshot. Leave "" to pick it automatically.
 //  link    – optional link shown on the card ("" for none)
 //  images  – one or more image addresses. The FIRST one is the cover.
-//            Imgur links work, or use your own files like "images/my-build.jpg".
+//            Use files in images/builds/ (each needs a small "-thumb.jpg" copy
+//            next to it, e.g. my-build-1.jpg + my-build-1-thumb.jpg), or Imgur links.
 //  bubble  – true = show this build as a floating bubble on the start page
 //            (the first 6 with bubble: true are used, 3 on each side)
 // ============================================================
 
 const BUILDS = [
   {
-    title: "Jade Cliffs Spawn",
-    date: "",
+    title: "Untitled build (2026)",
+    date: "May 2026",
     note: "",
-    tags: ["Spawn"],
+    tags: [],
+    glow: "237, 203, 183",
     link: "",
     bubble: true,
     images: [
-      "https://i.imgur.com/xeqTzBZ.jpeg",
-      "https://i.imgur.com/ZC9mzdH.jpeg"
+      "images/builds/new-mansion-2026-1.jpg",
+      "images/builds/new-mansion-2026-2.jpg"
     ]
   },
   {
-    title: "MajestyPVP Spawn",
-    date: "",
+    title: "Untitled build (2025)",
+    date: "June 2025",
     note: "",
-    tags: ["Spawn", "Exterior"],
-    link: "",
-    bubble: true,
-    images: [
-      "https://i.imgur.com/rZxfXDJ.jpeg",
-      "https://i.imgur.com/KAAbuSO.jpeg",
-      "https://i.imgur.com/Sc9d9V3.jpeg"
-    ]
-  },
-  {
-    title: "MajestyPVP Spawn",
-    date: "",
-    note: "",
-    tags: ["Spawn", "Interior"],
+    tags: [],
+    glow: "214, 160, 237",
     link: "",
     bubble: false,
     images: [
-      "https://i.imgur.com/njUPBag.jpeg",
-      "https://i.imgur.com/NQUQSLX.jpeg",
-      "https://i.imgur.com/LMYjGIk.jpeg",
-      "https://i.imgur.com/6zUlF58.jpeg",
-      "https://i.imgur.com/PjsNbtx.jpeg"
+      "images/builds/glowing-tree-2025-1.jpg",
+      "images/builds/glowing-tree-2025-2.jpg"
+    ]
+  },
+  {
+    title: "Untitled build (2025)",
+    date: "June 2025",
+    note: "",
+    tags: [],
+    glow: "174, 194, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/greenhouse-2025-1.jpg"
+    ]
+  },
+  {
+    title: "Jade Cliffs Spawn",
+    date: "August 2024",
+    note: "",
+    tags: ["Spawn"],
+    glow: "237, 171, 130",
+    link: "",
+    bubble: true,
+    images: [
+      "images/builds/jade-cliffs-1.jpg",
+      "images/builds/jade-cliffs-2.jpg",
+      "images/builds/jade-cliffs-3.jpg",
+      "images/builds/jade-cliffs-4.jpg"
+    ]
+  },
+  {
+    title: "MajestyPVP Spawn",
+    date: "",
+    note: "",
+    tags: ["Spawn"],
+    glow: "237, 193, 172",
+    link: "",
+    bubble: true,
+    images: [
+      "images/builds/majestypvp-1.jpg",
+      "images/builds/majestypvp-2.jpg",
+      "images/builds/majestypvp-3.jpg",
+      "images/builds/majestypvp-4.jpg"
     ]
   },
   {
@@ -59,33 +90,24 @@ const BUILDS = [
     date: "",
     note: "",
     tags: ["Castle"],
+    glow: "183, 218, 237",
     link: "",
     bubble: true,
-    images: ["https://i.imgur.com/7WHu3Vq.jpeg"]
+    images: [
+      "images/builds/calcite-castle-1.jpg"
+    ]
   },
   {
     title: "Rift Mansion",
     date: "",
     note: "",
-    tags: ["Mansion", "Exterior"],
-    link: "https://imgur.com/gallery/riftmansion-minecraft-build-showcase-JJGQ8tw",
-    bubble: true,
-    images: ["https://i.imgur.com/JbMEvUo.jpeg"]
-  },
-  {
-    title: "Rift Mansion",
-    date: "",
-    note: "",
-    tags: ["Mansion", "Interior"],
+    tags: ["Mansion"],
+    glow: "155, 206, 237",
     link: "https://imgur.com/gallery/riftmansion-minecraft-build-showcase-JJGQ8tw",
     bubble: false,
     images: [
-      "https://i.imgur.com/hltsri1.png",
-      "https://i.imgur.com/yGSyTG1.jpeg",
-      "https://i.imgur.com/FfaonoM.png",
-      "https://i.imgur.com/aIgXHPL.jpeg",
-      "https://i.imgur.com/WFOSUsf.png",
-      "https://i.imgur.com/JX351CO.jpeg"
+      "images/builds/rift-mansion-1.jpg",
+      "images/builds/rift-mansion-2.jpg"
     ]
   },
   {
@@ -93,11 +115,12 @@ const BUILDS = [
     date: "",
     note: "",
     tags: ["Fantasy"],
+    glow: "201, 237, 130",
     link: "",
     bubble: true,
     images: [
-      "https://i.imgur.com/McWmlC4.jpeg",
-      "https://i.imgur.com/5KKJiuD.jpeg"
+      "images/builds/oriental-fantasy-1.jpg",
+      "images/builds/oriental-fantasy-2.jpg"
     ]
   },
   {
@@ -105,45 +128,93 @@ const BUILDS = [
     date: "",
     note: "",
     tags: ["Crates"],
-    link: "",
-    bubble: true,
-    images: ["https://i.imgur.com/ovFsx5e.jpeg"]
-  },
-  {
-    title: "Town Spawn",
-    date: "",
-    note: "",
-    tags: ["Spawn", "Town"],
+    glow: "237, 152, 126",
     link: "",
     bubble: false,
-    images: ["https://i.imgur.com/jnAfp1r.jpeg"]
-  },
-  {
-    title: "Duels Entrance",
-    date: "",
-    note: "",
-    tags: ["Duels"],
-    link: "",
-    bubble: false,
-    images: ["https://i.imgur.com/A3QwfIv.jpeg"]
+    images: [
+      "images/builds/cherry-crates-1.jpg"
+    ]
   },
   {
     title: "Hall of Fame",
     date: "",
     note: "",
     tags: [],
+    glow: "237, 197, 139",
     link: "",
-    bubble: false,
-    images: ["https://i.imgur.com/evwVAuX.jpeg"]
+    bubble: true,
+    images: [
+      "images/builds/hall-of-fame-1.jpg"
+    ]
   },
   {
-    title: "Generic Spawn",
+    title: "Towny Spawn",
+    date: "",
+    note: "",
+    tags: ["Spawn", "Town"],
+    glow: "161, 194, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/towny-spawn-1.jpg"
+    ]
+  },
+  {
+    title: "Duels Entrance",
+    date: "",
+    note: "",
+    tags: ["Duels"],
+    glow: "180, 205, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/duels-1.jpg"
+    ]
+  },
+  {
+    title: "Server Spawn",
     date: "",
     note: "",
     tags: ["Spawn"],
+    glow: "131, 197, 237",
     link: "",
     bubble: false,
-    images: ["https://i.imgur.com/Rb25F7Q.png"]
+    images: [
+      "images/builds/server-spawn-1.jpg"
+    ]
+  },
+  {
+    title: "First Palace",
+    date: "",
+    note: "",
+    tags: ["Palace"],
+    glow: "189, 209, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/first-palace-1.jpg"
+    ]
+  },
+  {
+    title: "Blockshop",
+    date: "November 2022",
+    note: "",
+    tags: ["Shop"],
+    glow: "201, 237, 114",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/blockshop-1.jpg",
+      "images/builds/blockshop-2.jpg",
+      "images/builds/blockshop-3.jpg",
+      "images/builds/blockshop-4.jpg",
+      "images/builds/blockshop-5.jpg",
+      "images/builds/blockshop-6.jpg",
+      "images/builds/blockshop-7.jpg",
+      "images/builds/blockshop-8.jpg",
+      "images/builds/blockshop-9.jpg",
+      "images/builds/blockshop-10.jpg"
+    ]
   }
 ];
 

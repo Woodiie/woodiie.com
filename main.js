@@ -2,10 +2,13 @@
 // You shouldn't need to edit this file.
 
 // Imgur serves smaller copies if you add a letter to the image id:
-// l = 640px, h = 1024px. Other image addresses are used as they are.
+// l = 640px, h = 1024px. For files in images/builds/ the -thumb.jpg copy is used.
 function sized(url, size) {
   const m = url.match(/^https:\/\/i\.imgur\.com\/([A-Za-z0-9]+)\.(jpe?g|png|gif|webp)$/);
-  return m ? `https://i.imgur.com/${m[1]}${size}.jpg` : url;
+  if (m) return `https://i.imgur.com/${m[1]}${size}.jpg`;
+  // your own files: use the small "-thumb.jpg" copy that sits next to the full image
+  if (/^images\/builds\/.+\.jpg$/.test(url) && !url.endsWith("-thumb.jpg")) return url.replace(/\.jpg$/, "-thumb.jpg");
+  return url;
 }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -35,6 +38,7 @@ BUILDS.forEach((b, i) => {
   const card = document.createElement("article");
   card.className = "card";
   card.tabIndex = 0;
+  if (b.glow) card.style.setProperty("--glow", b.glow);
   const count = b.images.length > 1 ? `<span class="card-count">${b.images.length} photos</span>` : "";
   const tags = (b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   card.innerHTML = `
@@ -57,14 +61,58 @@ BUILDS.forEach((b, i) => {
 });
 
 // ---------- Spotlight glow on the cards ----------
-// One listener on the grid moves the glow on every card at once,
-// so cards near the cursor light up at the edge facing it.
+// Only the card under the mouse glows; the glow follows the cursor inside it.
 grid.addEventListener("pointermove", e => {
-  for (const card of grid.children) {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--x", `${e.clientX - r.left}px`);
-    card.style.setProperty("--y", `${e.clientY - r.top}px`);
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--x", `${e.clientX - r.left}px`);
+  card.style.setProperty("--y", `${e.clientY - r.top}px`);
+});
+
+// Each card's glow colour is picked from its own screenshot:
+// the most vivid colour in a tiny copy of the image, brightened a bit.
+function glowFromImage(img) {
+  const s = 32, c = document.createElement("canvas");
+  c.width = c.height = s;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, s, s);
+  let data;
+  try { data = ctx.getImageData(0, 0, s, s).data; } catch { return null; } // image not shareable
+  const buckets = Array.from({ length: 12 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), l = max / 255;
+    if (max - min < 25 || l < 0.25) continue;            // skip greys and shadows
+    const sat = (max - min) / max;
+    let h = max === r ? (g - b) / (max - min) : max === g ? 2 + (b - r) / (max - min) : 4 + (r - g) / (max - min);
+    h = ((h * 60) + 360) % 360;
+    const w = sat * sat * l, k = buckets[Math.floor(h / 30) % 12];
+    k.w += w; k.r += r * w; k.g += g * w; k.b += b * w;
   }
+  const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
+  if (best.w < 0.5) return null;
+  let [r, g, b] = [best.r / best.w, best.g / best.w, best.b / best.w];
+  const lift = 235 / Math.max(r, g, b);                    // brighten so it reads as light
+  [r, g, b] = [r, g, b].map(v => Math.round(Math.min(255, v * lift * 0.9 + 255 * 0.1)));
+  return `${r}, ${g}, ${b}`;
+}
+for (const card of grid.children) {
+  if (card.style.getPropertyValue("--glow")) continue;   // colour already set in builds.js
+  const src = card.querySelector(".card-img img").src;
+  const probe = new Image();
+  probe.crossOrigin = "anonymous";
+  probe.onload = () => { const g = glowFromImage(probe); if (g) card.style.setProperty("--glow", g); };
+  probe.src = src.replace(/h\.jpg$/, "s.jpg");          // tiny 90px copy from Imgur is plenty
+}
+
+// ---------- Discord: click to copy the username ----------
+document.querySelectorAll("[data-discord]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.discord); } catch {}
+    btn.classList.add("copied");
+    setTimeout(() => btn.classList.remove("copied"), 1600);
+  });
 });
 
 // ---------- Background video behind the Builds section ----------
