@@ -211,7 +211,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 #builds { position: relative; z-index: 1; }
 
 /* Gallery grid + spotlight glow cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; grid-auto-flow: row dense; } /* dense: no empty spots next to the wide card */
 .card {
   --x: 50%; --y: 50%;
   --glow: 255, 190, 120;   /* set per card from its screenshot by main.js */

@@ -27,7 +27,7 @@ const BUILDS = [
   {
     title: "The Casino",
     date: "May 2026",
-    note: "Made on The Yard's Minecraft server for fans",
+    note: "Made on The Yard's Minecraft fan-server!",
     tags: [],
     glow: "237, 203, 183",
     link: "",
@@ -80,7 +80,7 @@ const BUILDS = [
   {
     title: "The Hand of Truth",
     date: "",
-    note: "A fan video I made for Hat Films",
+    note: "A fan video I made for Hat Films!",
     tags: ["Video"],
     glow: "240, 220, 110",
     link: "",
@@ -88,21 +88,6 @@ const BUILDS = [
     video: "videos/The Hand of Truth.mp4",
     images: [
       "images/builds/hand-of-truth-1.jpg"
-    ]
-  },
-  {
-    title: "MajestyPVP Spawn",
-    date: "",
-    note: "",
-    tags: ["Spawn"],
-    glow: "237, 193, 172",
-    link: "",
-    bubble: true,
-    images: [
-      "images/builds/majestypvp-1.jpg",
-      "images/builds/majestypvp-2.jpg",
-      "images/builds/majestypvp-3.jpg",
-      "images/builds/majestypvp-4.jpg"
     ]
   },
   {
@@ -120,7 +105,7 @@ const BUILDS = [
   {
     title: "Riftwood Mansion",
     date: "",
-    note: "137 photos, room by room. Look out for the hidden gnomes telling a story around the mansion",
+    note: "137 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
     tags: ["Mansion", "Interiors", "Fantasy"],
     glow: "155, 206, 237",
     link: "",
@@ -137,16 +122,39 @@ const BUILDS = [
     glows: ["155, 206, 237", "237, 190, 130", "237, 142, 93"]
   },
   {
-    title: "Oriental Fantasy",
-    date: "",
+    title: "Blockshop",
+    date: "November 2022",
     note: "",
-    tags: ["Fantasy"],
-    glow: "201, 237, 130",
+    tags: ["Shop"],
+    glow: "201, 237, 114",
     link: "",
     bubble: false,
     images: [
-      "images/builds/oriental-fantasy-1.jpg",
-      "images/builds/oriental-fantasy-2.jpg"
+      "images/builds/blockshop-1.jpg",
+      "images/builds/blockshop-2.jpg",
+      "images/builds/blockshop-3.jpg",
+      "images/builds/blockshop-4.jpg",
+      "images/builds/blockshop-5.jpg",
+      "images/builds/blockshop-6.jpg",
+      "images/builds/blockshop-7.jpg",
+      "images/builds/blockshop-8.jpg",
+      "images/builds/blockshop-9.jpg",
+      "images/builds/blockshop-10.jpg"
+    ]
+  },
+  {
+    title: "MajestyPVP Spawn",
+    date: "",
+    note: "",
+    tags: ["Spawn"],
+    glow: "237, 193, 172",
+    link: "",
+    bubble: true,
+    images: [
+      "images/builds/majestypvp-1.jpg",
+      "images/builds/majestypvp-2.jpg",
+      "images/builds/majestypvp-3.jpg",
+      "images/builds/majestypvp-4.jpg"
     ]
   },
   {
@@ -222,24 +230,16 @@ const BUILDS = [
     ]
   },
   {
-    title: "Blockshop",
-    date: "November 2022",
+    title: "Oriental Fantasy",
+    date: "",
     note: "",
-    tags: ["Shop"],
-    glow: "201, 237, 114",
+    tags: ["Fantasy"],
+    glow: "201, 237, 130",
     link: "",
     bubble: false,
     images: [
-      "images/builds/blockshop-1.jpg",
-      "images/builds/blockshop-2.jpg",
-      "images/builds/blockshop-3.jpg",
-      "images/builds/blockshop-4.jpg",
-      "images/builds/blockshop-5.jpg",
-      "images/builds/blockshop-6.jpg",
-      "images/builds/blockshop-7.jpg",
-      "images/builds/blockshop-8.jpg",
-      "images/builds/blockshop-9.jpg",
-      "images/builds/blockshop-10.jpg"
+      "images/builds/oriental-fantasy-1.jpg",
+      "images/builds/oriental-fantasy-2.jpg"
     ]
   }
 ];
