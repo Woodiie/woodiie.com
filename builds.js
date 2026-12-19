@@ -107,7 +107,7 @@ const BUILDS = [
   },
   {
     title: "Riftwood Mansion",
-    date: "2022",
+    date: "",
     note: "139 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
     tags: ["Mansion", "Interiors", "Fantasy"],
     glow: "237, 131, 97",
