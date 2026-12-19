@@ -244,7 +244,7 @@ function show() {
   document.getElementById("lbNext").style.display = multi ? "" : "none";
 }
 function step(d) { const n = BUILDS[curBuild].images.length; curImg = (curImg + d + n) % n; show(); }
-function openLightbox(b, i) { curBuild = b; curImg = i; show(); lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false"); }
+function openLightbox(b, i) { curBuild = b; curImg = i; lightbox.style.setProperty("--glow", BUILDS[b].glow || "255, 200, 140"); show(); lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false"); }
 function closeLightbox() { lbVideo.pause(); lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
 
 document.getElementById("lbClose").onclick = closeLightbox;

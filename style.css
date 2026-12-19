@@ -317,7 +317,13 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 }
 .lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox figure { max-width: 92vw; max-height: 90vh; text-align: center; }
-.lightbox img, .lightbox video { max-width: 92vw; max-height: 80vh; border-radius: var(--radius); display: block; margin: 0 auto; background: #000; }
+.lightbox { --glow: 255, 200, 140; }   /* set to the opened card's colour by main.js */
+.rw-page .lightbox { --glow: 237, 131, 97; } /* Riftwood page: the Riftwood card's colour */
+.lightbox img, .lightbox video {
+  max-width: 92vw; max-height: 80vh; border-radius: var(--radius); display: block; margin: 0 auto; background: #000;
+  border: 3px solid rgb(var(--glow)); box-sizing: border-box;
+  box-shadow: 0 0 40px rgba(var(--glow), .28), 0 20px 50px rgba(0,0,0,.6);
+}
 .lightbox video { width: min(92vw, calc(80vh * 16 / 9)); }
 .lightbox figcaption { margin-top: 1rem; font-family: var(--pixel); font-size: 1.1rem; letter-spacing: .5px; }
 .lb-count { font-family: var(--body); font-size: .9rem; color: var(--muted); margin-left: .5rem; }
