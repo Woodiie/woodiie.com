@@ -105,21 +105,21 @@ const BUILDS = [
   {
     title: "Riftwood Mansion",
     date: "",
-    note: "137 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
+    note: "138 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
     tags: ["Mansion", "Interiors", "Fantasy"],
-    glow: "155, 206, 237",
+    glow: "237, 174, 142",
     link: "",
     bubble: false,
     // wide card across the whole row, with three photos; opens its own page
     wide: true,
     page: "riftwood.html",
-    count: 137,
+    count: 138,
     images: [
-      "images/riftwood/001.jpg",
+      "images/riftwood/000.jpg",
       "images/riftwood/017.jpg",
       "images/riftwood/093.jpg"
     ],
-    glows: ["155, 206, 237", "237, 190, 130", "237, 142, 93"]
+    glows: ["237, 174, 142", "237, 190, 130", "237, 142, 93"]
   },
   {
     title: "Blockshop",

@@ -11,20 +11,21 @@
   // ---------- Rays (WebGL) ----------
   const gl = glCanvas.getContext("webgl", { premultipliedAlpha: false, antialias: false });
   let raysOk = !!gl;
-  let uTime, uRes, uMouse;
+  let uTime, uRes, uTilt;
 
   if (raysOk) {
     const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
     const fs = `
       precision mediump float;
-      uniform vec2 res; uniform float t; uniform vec2 mouse;
+      uniform vec2 res; uniform float t; uniform float tilt;
       float hash(float n){ return fract(sin(n)*43758.5453); }
       float noise(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(hash(i),hash(i+1.),f); }
       void main(){
         vec2 uv = gl_FragCoord.xy / res;
         vec2 src = vec2(0.5, 1.18);                                // light source above the top edge
         vec2 d = uv - src; d.x *= res.x/res.y;
-        float ang = atan(d.x, -d.y);                             // 0 = straight down
+        // 0 = straight down; tilt swings the whole fan around the light source
+        float ang = atan(d.x, -d.y) - tilt;
         float dist = length(d);
         // layered rays that slowly shift
         float r = 0.0;
@@ -55,7 +56,7 @@
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       uTime = gl.getUniformLocation(prog, "t");
       uRes = gl.getUniformLocation(prog, "res");
-      uMouse = gl.getUniformLocation(prog, "mouse");
+      uTilt = gl.getUniformLocation(prog, "tilt");
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     }
@@ -100,7 +101,7 @@
     const r = hero.getBoundingClientRect();
     mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.nx = mouse.x / W;
   });
-  hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; mouse.nx = 0.5; }); // rays drift back to centre
   hero.addEventListener("click", e => {
     if (e.target.closest(".bubble, a, button")) return;
     const r = hero.getBoundingClientRect();
@@ -116,7 +117,10 @@
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(uTime, reduceMotion ? 0 : t);
       gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
-      gl.uniform2f(uMouse, smoothMx, 0.5);
+      // lean the rays towards the mouse (about ±9°) plus a slow sway of their own
+      const lean = (smoothMx - 0.5) * 0.32;
+      const sway = reduceMotion ? 0 : Math.sin(t * 0.25) * 0.05 + Math.sin(t * 0.11 + 1.3) * 0.03;
+      gl.uniform1f(uTilt, lean + sway);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 

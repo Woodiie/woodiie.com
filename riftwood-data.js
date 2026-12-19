@@ -11,6 +11,10 @@ const RIFTWOOD = [
     "title": "Exterior",
     "images": [
       {
+        "n": "000",
+        "caption": ""
+      },
+      {
         "n": "001",
         "caption": ""
       },

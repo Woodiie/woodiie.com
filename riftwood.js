@@ -33,6 +33,14 @@ RIFTWOOD.forEach(section => {
 document.getElementById("rwStats").textContent = `${all.length} photos · ${RIFTWOOD.length} areas`;
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ---------- "Back up" arrow: shows once the area links are scrolled out of view ----------
+const topBtn = document.getElementById("rwTop");
+new IntersectionObserver(([e]) => topBtn.classList.toggle("show", !e.isIntersecting)).observe(index);
+topBtn.addEventListener("click", e => {
+  e.preventDefault();
+  index.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
 // ---------- Big image view: arrows go through every photo on the page ----------
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lbImg");
