@@ -18,11 +18,11 @@ RIFTWOOD.forEach(section => {
   const grid = el.querySelector(".rw-grid");
   section.images.forEach(img => {
     const n = all.length;
-    all.push({ src: `images/riftwood/${img.n}.jpg`, section: section.title, caption: img.caption });
+    all.push({ src: `../images/riftwood/${img.n}.jpg`, section: section.title, caption: img.caption });
     const fig = document.createElement("figure");
     fig.className = "rw-photo";
     fig.tabIndex = 0;
-    fig.innerHTML = `<div class="rw-img"><img src="images/riftwood/${img.n}-thumb.jpg" alt="${esc(img.caption || section.title)}" loading="lazy"></div>${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ""}`;
+    fig.innerHTML = `<div class="rw-img"><img src="../images/riftwood/${img.n}-thumb.jpg" alt="${esc(img.caption || section.title)}" loading="lazy"></div>${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ""}`;
     fig.addEventListener("click", () => open(n));
     fig.addEventListener("keydown", e => { if (e.key === "Enter") open(n); });
     grid.appendChild(fig);
@@ -40,6 +40,20 @@ topBtn.addEventListener("click", e => {
   e.preventDefault();
   index.scrollIntoView({ behavior: "smooth", block: "center" });
 });
+
+// ---------- Links within the page scroll there without adding #… to the address ----------
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.id === "rwTop") return;
+  const target = document.querySelector(a.getAttribute("href"));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: "smooth" });
+});
+// "All builds" links: go back to the main page and land on the builds
+document.querySelectorAll("[data-back]").forEach(a => a.addEventListener("click", () => {
+  try { sessionStorage.setItem("scrollTo", a.dataset.back); } catch {}
+}));
 
 // ---------- Big image view: arrows go through every photo on the page ----------
 const lightbox = document.getElementById("lightbox");

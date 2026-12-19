@@ -257,3 +257,25 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
 });
+
+// ---------- Clean addresses: no #… in the address bar ----------
+// Links within the page scroll there without adding #builds etc. to the address.
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const target = id === "top" ? document.body : document.getElementById(id);
+  if (!target) return;
+  e.preventDefault();
+  if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+  else target.scrollIntoView({ behavior: "smooth" });
+});
+// Coming back from another page (e.g. "All builds" on the Riftwood page): land on that section.
+(function () {
+  let to = null;
+  try { to = sessionStorage.getItem("scrollTo"); sessionStorage.removeItem("scrollTo"); } catch {}
+  if (!to && location.hash) to = location.hash.slice(1);
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  const el = to && document.getElementById(to);
+  if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant" }));
+})();

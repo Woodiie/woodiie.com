@@ -115,7 +115,7 @@ const BUILDS = [
     bubble: false,
     // wide card across the whole row, with three photos; opens its own page
     wide: true,
-    page: "riftwood.html",
+    page: "riftwood/",
     count: 139,
     images: [
       "images/riftwood/000a.jpg",
