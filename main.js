@@ -36,20 +36,63 @@ BUILDS.forEach((b, i) => {
   card.className = "card";
   card.tabIndex = 0;
   const count = b.images.length > 1 ? `<span class="card-count">${b.images.length} photos</span>` : "";
+  const tags = (b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   card.innerHTML = `
-    <div class="card-img">
-      <img src="${sized(b.images[0], "h")}" alt="${esc(b.title)}" loading="lazy">
-      ${count}
-    </div>
-    <div class="card-body">
-      <h3>${esc(b.title)}</h3>
-      ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
-      ${b.link ? `<a class="card-link" href="${esc(b.link)}" target="_blank" rel="noopener">More screenshots ↗</a>` : ""}
+    <div class="card-inner">
+      <div class="card-img">
+        <img src="${sized(b.images[0], "h")}" alt="${esc(b.title)}" loading="lazy">
+        ${count}
+      </div>
+      <div class="card-body">
+        ${b.date ? `<span class="card-date">${esc(b.date)}</span>` : ""}
+        <h3>${esc(b.title)}</h3>
+        ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
+        ${tags ? `<div class="tags">${tags}</div>` : ""}
+        ${b.link ? `<a class="card-link" href="${esc(b.link)}" target="_blank" rel="noopener">More screenshots ↗</a>` : ""}
+      </div>
     </div>`;
   card.addEventListener("click", e => { if (!e.target.closest("a")) openLightbox(i, 0); });
   card.addEventListener("keydown", e => { if (e.key === "Enter") openLightbox(i, 0); });
   grid.appendChild(card);
 });
+
+// ---------- Spotlight glow on the cards ----------
+// One listener on the grid moves the glow on every card at once,
+// so cards near the cursor light up at the edge facing it.
+grid.addEventListener("pointermove", e => {
+  for (const card of grid.children) {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--x", `${e.clientX - r.left}px`);
+    card.style.setProperty("--y", `${e.clientY - r.top}px`);
+  }
+});
+
+// ---------- Background video behind the Builds section ----------
+(function () {
+  const holder = document.getElementById("videoBg");
+  const v = typeof BACKGROUND_VIDEO !== "undefined" ? BACKGROUND_VIDEO : null;
+  if (!holder || !v || (!v.file && !v.youtube)) { holder && holder.remove(); return; }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { holder.remove(); return; }
+
+  function load() {
+    if (v.file) {
+      holder.innerHTML = `<video src="${esc(v.file)}" autoplay muted loop playsinline></video>`;
+    } else {
+      const id = encodeURIComponent(v.youtube);
+      const start = parseInt(v.start, 10) || 0;
+      const params = `autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&start=${start}`;
+      holder.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${params}" title="Riftwood Mansion showcase" allow="autoplay; encrypted-media" tabindex="-1"></iframe>`;
+    }
+    const media = holder.firstElementChild;
+    media.addEventListener("load", () => setTimeout(() => holder.classList.add("ready"), 1200));
+    if (v.file) media.addEventListener("playing", () => holder.classList.add("ready"));
+  }
+  // only start loading the video when the visitor scrolls towards it
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(en => en.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: "300px" });
+  io.observe(document.getElementById("builds"));
+})();
 
 // ---------- Lightbox ----------
 const lightbox = document.getElementById("lightbox");
@@ -60,7 +103,8 @@ function show() {
   const b = BUILDS[curBuild];
   lbImg.src = b.images[curImg];
   lbImg.alt = b.title;
-  document.getElementById("lbTitle").textContent = b.note ? `${b.title} · ${b.note}` : b.title;
+  const sub = (b.tags || []).find(t => t === "Interior" || t === "Exterior");
+  document.getElementById("lbTitle").textContent = sub ? `${b.title} · ${sub}` : b.title;
   document.getElementById("lbCount").textContent = b.images.length > 1 ? `${curImg + 1} / ${b.images.length}` : "";
   const multi = b.images.length > 1;
   document.getElementById("lbPrev").style.display = multi ? "" : "none";

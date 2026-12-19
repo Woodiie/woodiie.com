@@ -2,8 +2,10 @@
 //  YOUR BUILDS: edit this list to add, remove or reorder builds.
 //
 //  title   – name of the build
-//  note    – small note shown on the card (server address, who it
-//            was for, a short description…). Leave "" for none.
+//  date    – optional, e.g. "August 2024" ("" for none)
+//  note    – small text on the card: server address, who it was for,
+//            a short description… ("" for none)
+//  tags    – small labels on the card, e.g. ["Spawn", "Interior"]
 //  link    – optional link shown on the card ("" for none)
 //  images  – one or more image addresses. The FIRST one is the cover.
 //            Imgur links work, or use your own files like "images/my-build.jpg".
@@ -14,7 +16,9 @@
 const BUILDS = [
   {
     title: "Jade Cliffs Spawn",
+    date: "",
     note: "",
+    tags: ["Spawn"],
     link: "",
     bubble: true,
     images: [
@@ -24,7 +28,9 @@ const BUILDS = [
   },
   {
     title: "MajestyPVP Spawn",
-    note: "Exterior",
+    date: "",
+    note: "",
+    tags: ["Spawn", "Exterior"],
     link: "",
     bubble: true,
     images: [
@@ -35,7 +41,9 @@ const BUILDS = [
   },
   {
     title: "MajestyPVP Spawn",
-    note: "Interior",
+    date: "",
+    note: "",
+    tags: ["Spawn", "Interior"],
     link: "",
     bubble: false,
     images: [
@@ -48,21 +56,27 @@ const BUILDS = [
   },
   {
     title: "Calcite Castle",
+    date: "",
     note: "",
+    tags: ["Castle"],
     link: "",
     bubble: true,
     images: ["https://i.imgur.com/7WHu3Vq.jpeg"]
   },
   {
     title: "Rift Mansion",
-    note: "Exterior",
+    date: "",
+    note: "",
+    tags: ["Mansion", "Exterior"],
     link: "https://imgur.com/gallery/riftmansion-minecraft-build-showcase-JJGQ8tw",
     bubble: true,
     images: ["https://i.imgur.com/JbMEvUo.jpeg"]
   },
   {
     title: "Rift Mansion",
-    note: "Interior",
+    date: "",
+    note: "",
+    tags: ["Mansion", "Interior"],
     link: "https://imgur.com/gallery/riftmansion-minecraft-build-showcase-JJGQ8tw",
     bubble: false,
     images: [
@@ -76,7 +90,9 @@ const BUILDS = [
   },
   {
     title: "Oriental Fantasy",
+    date: "",
     note: "",
+    tags: ["Fantasy"],
     link: "",
     bubble: true,
     images: [
@@ -86,37 +102,60 @@ const BUILDS = [
   },
   {
     title: "Cherry Grove Crates Area",
+    date: "",
     note: "",
+    tags: ["Crates"],
     link: "",
     bubble: true,
     images: ["https://i.imgur.com/ovFsx5e.jpeg"]
   },
   {
     title: "Town Spawn",
+    date: "",
     note: "",
+    tags: ["Spawn", "Town"],
     link: "",
     bubble: false,
     images: ["https://i.imgur.com/jnAfp1r.jpeg"]
   },
   {
     title: "Duels Entrance",
+    date: "",
     note: "",
+    tags: ["Duels"],
     link: "",
     bubble: false,
     images: ["https://i.imgur.com/A3QwfIv.jpeg"]
   },
   {
     title: "Hall of Fame",
+    date: "",
     note: "",
+    tags: [],
     link: "",
     bubble: false,
     images: ["https://i.imgur.com/evwVAuX.jpeg"]
   },
   {
     title: "Generic Spawn",
+    date: "",
     note: "",
+    tags: ["Spawn"],
     link: "",
     bubble: false,
     images: ["https://i.imgur.com/Rb25F7Q.png"]
   }
 ];
+
+// ============================================================
+//  BACKGROUND VIDEO behind the Builds section.
+//  youtube – the video id (the part after watch?v= in the link)
+//  start   – second to start from (the video loops from here)
+//  file    – OR a video file in the repo, e.g. "video/riftwood.mp4".
+//            If a file is set, it is used instead of YouTube.
+// ============================================================
+const BACKGROUND_VIDEO = {
+  youtube: "c_rUnjPkbFg",
+  start: 0,
+  file: ""
+};

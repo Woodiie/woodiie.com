@@ -117,11 +117,54 @@ h1 { font-family: var(--pixel); font-size: clamp(2.6rem, 6vw, 4.4rem); line-heig
 h2 { font-family: var(--pixel); font-size: clamp(2rem, 4vw, 2.8rem); }
 .muted { color: var(--muted); }
 
-/* Gallery grid */
+/* Background video behind the builds */
+.builds-area { position: relative; }
+.video-bg {
+  position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; /* stays put while the cards scroll over it */
+  overflow: hidden; pointer-events: none; z-index: 0;
+  opacity: 0; transition: opacity 1.5s;
+}
+.video-bg.ready { opacity: 1; }
+.video-bg iframe, .video-bg video {
+  position: absolute; top: 50%; left: 50%; border: 0;
+  width: max(100vw, 177.78vh); height: max(56.25vw, 100vh);  /* cover the screen at 16:9 */
+  transform: translate(-50%, -50%) scale(1.15);               /* crop YouTube's edges */
+  object-fit: cover;
+}
+.video-bg::after { /* darken + fade edges so the cards stay readable */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--bg) 0%, rgba(14,11,10,.35) 20%, rgba(14,11,10,.35) 80%, var(--bg) 100%),
+    rgba(14,11,10,.25);
+}
+#builds { position: relative; z-index: 1; }
+
+/* Gallery grid + spotlight glow cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-.card { background: var(--surface); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; }
-.card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+.card {
+  --x: -999px; --y: -999px;
+  position: relative; padding: 2px; border-radius: calc(var(--radius) + 2px); cursor: pointer;
+  /* the glowing edge: a gradient centred on the cursor, visible only in the 1.5px gap */
+  background:
+    radial-gradient(300px circle at var(--x) var(--y), rgba(255, 190, 120, 1), rgba(255, 170, 100, .35) 45%, transparent 80%),
+    rgba(255, 235, 210, .08);
+  transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 44px rgba(0,0,0,.55), 0 0 32px rgba(255, 180, 110, .12); }
 .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.card-inner {
+  position: relative; height: 100%; border-radius: var(--radius); overflow: hidden;
+  background: rgba(24, 19, 17, .88);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.card-inner::after { /* soft glow inside the card */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--x) var(--y), rgba(255, 196, 130, .16), transparent 65%);
+  opacity: 0; transition: opacity .3s;
+}
+.grid:hover .card-inner::after { opacity: 1; }
+.grid:not(:hover) .card { background: rgba(255, 235, 210, .08); } /* edge glow only while the cursor is over the grid */
+
 .card-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
 .card:hover .card-img img { transform: scale(1.05); }
@@ -129,10 +172,13 @@ h2 { font-family: var(--pixel); font-size: clamp(2rem, 4vw, 2.8rem); }
   position: absolute; right: .6rem; bottom: .6rem; font-size: .75rem; font-weight: 600;
   background: rgba(14,11,10,.75); padding: .15rem .5rem; border-radius: 4px;
 }
-.card-body { padding: 1rem 1.2rem 1.15rem; }
-.card-body h3 { font-family: var(--pixel); font-size: 1.4rem; font-weight: 500; line-height: 1.25; }
-.card-note { color: var(--muted); font-size: .92rem; margin-top: .2rem; }
-.card-link { display: inline-block; margin-top: .45rem; font-size: .85rem; color: var(--accent); text-decoration: none; }
+.card-body { position: relative; z-index: 1; padding: 1.05rem 1.25rem 1.25rem; }
+.card-date { color: var(--accent); font-size: .82rem; font-weight: 500; }
+.card-body h3 { font-family: var(--pixel); font-size: 1.45rem; font-weight: 500; line-height: 1.25; }
+.card-note { color: var(--muted); font-size: .93rem; margin-top: .3rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.tag { font-size: .74rem; font-weight: 600; padding: .2rem .55rem; background: rgba(255,235,210,.07); color: #e9b6cd; border-radius: 3px; }
+.card-link { display: inline-block; margin-top: .7rem; font-size: .85rem; color: var(--accent); text-decoration: none; }
 .card-link:hover { text-decoration: underline; }
 
 .about p { max-width: 640px; font-size: 1.1rem; color: #d9cec5; margin-top: 1rem; }

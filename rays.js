@@ -22,7 +22,7 @@
       float noise(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(hash(i),hash(i+1.),f); }
       void main(){
         vec2 uv = gl_FragCoord.xy / res;
-        vec2 src = vec2(0.5 + (mouse.x-0.5)*0.06, 1.18);        // light source above the top edge
+        vec2 src = vec2(0.5, 1.18);                                // light source above the top edge
         vec2 d = uv - src; d.x *= res.x/res.y;
         float ang = atan(d.x, -d.y);                             // 0 = straight down
         float dist = length(d);
@@ -37,7 +37,7 @@
         float core = exp(-pow(abs(ang)*2.2,2.0)) * exp(-dist*0.7) * 0.5; // soft central glow
         float light = (r*spread*fall*0.85 + core) * (1.0 - smoothstep(0.9, 1.6, dist)*0.6);
         vec3 warm = vec3(1.0, 0.86, 0.66);
-        gl_FragColor = vec4(warm, clamp(light * 1.3, 0., 1.));
+        gl_FragColor = vec4(warm, clamp(light * 0.8, 0., 1.));
       }`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
