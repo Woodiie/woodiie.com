@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woodiie · Minecraft Builds</title>
+  <meta name="description" content="A portfolio of Minecraft builds by Woodiie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-bg" id="heroBg"></div>
+    <nav class="nav">
+      <a href="#top" class="logo">Woodiie</a>
+      <div class="nav-links">
+        <a href="#builds">Builds</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Minecraft builder</p>
+      <h1>Worlds built<br>block by block.</h1>
+      <a href="#builds" class="btn">See the builds</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="builds" class="section">
+      <div class="section-head">
+        <h2>Builds</h2>
+        <p class="muted" id="buildCount"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <p>
+        Hi, I'm Woodiie. I build in Minecraft — castles, landscapes and whatever else
+        catches my imagination. <!-- ← write a few lines about yourself here -->
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
+  </footer>
+
+  <!-- Lightbox (big image view) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="builds.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
