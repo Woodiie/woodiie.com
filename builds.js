@@ -11,6 +11,8 @@
 //  link    – optional link shown on the card ("" for none)
 //  video   – optional video file, e.g. "videos/my-video.mp4". The card then
 //            plays it when opened; the first image is used as its cover.
+//  wide    – true = card spans the whole row and shows its first 3 images
+//  page    – optional page to open instead of the big image view
 //  images  – one or more image addresses. The FIRST one is the cover.
 //            Use files in images/builds/ (each needs a small "-thumb.jpg" copy
 //            next to it, e.g. my-build-1.jpg + my-build-1-thumb.jpg), or Imgur links.
@@ -116,17 +118,23 @@ const BUILDS = [
     ]
   },
   {
-    title: "Rift Mansion",
+    title: "Riftwood Mansion",
     date: "",
-    note: "",
-    tags: ["Mansion"],
+    note: "137 photos, room by room. Look out for the hidden gnomes telling a story around the mansion",
+    tags: ["Mansion", "Interiors", "Fantasy"],
     glow: "155, 206, 237",
-    link: "https://imgur.com/gallery/riftmansion-minecraft-build-showcase-JJGQ8tw",
+    link: "",
     bubble: false,
+    // wide card across the whole row, with three photos; opens its own page
+    wide: true,
+    page: "riftwood.html",
+    count: 137,
     images: [
-      "images/builds/rift-mansion-1.jpg",
-      "images/builds/rift-mansion-2.jpg"
-    ]
+      "images/riftwood/001.jpg",
+      "images/riftwood/017.jpg",
+      "images/riftwood/093.jpg"
+    ],
+    glows: ["155, 206, 237", "237, 190, 130", "237, 142, 93"]
   },
   {
     title: "Oriental Fantasy",

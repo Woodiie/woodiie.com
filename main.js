@@ -7,7 +7,7 @@ function sized(url, size) {
   const m = url.match(/^https:\/\/i\.imgur\.com\/([A-Za-z0-9]+)\.(jpe?g|png|gif|webp)$/);
   if (m) return `https://i.imgur.com/${m[1]}${size}.jpg`;
   // your own files: use the small "-thumb.jpg" copy that sits next to the full image
-  if (/^images\/builds\/.+\.jpg$/.test(url) && !url.endsWith("-thumb.jpg")) return url.replace(/\.jpg$/, "-thumb.jpg");
+  if (/^images\/(builds|riftwood)\/.+\.jpg$/.test(url) && !url.endsWith("-thumb.jpg")) return url.replace(/\.jpg$/, "-thumb.jpg");
   return url;
 }
 
@@ -33,6 +33,7 @@ SPOTS.forEach((spot, n) => {
   el.className = `bubble bubble-${pos}`;
   el.style.setProperty("--delay", `${(n * 0.9) % 5}s`);
   el.style.setProperty("--dur", `${6 + (n % 3)}s`);
+  if (b.glow) el.style.setProperty("--glow", b.glow);
   el.innerHTML = `
     <span class="bubble-img" style="background-image:url('${sized(b.images[0], "l")}')"></span>
     <span class="bubble-label">${esc(b.title)}</span>`;
@@ -41,12 +42,37 @@ SPOTS.forEach((spot, n) => {
   document.getElementById(side === "left" ? "bubblesLeft" : "bubblesRight").appendChild(el);
 });
 
+// Hovering a bubble: it grows (CSS) and its neighbours on the same side
+// are nudged away from it.
+document.querySelectorAll(".bubbles").forEach(col => {
+  const PUSH = 18; // px
+  function push(hovered) {
+    const h = hovered.getBoundingClientRect(), hx = h.left + h.width / 2, hy = h.top + h.height / 2;
+    for (const b of col.querySelectorAll(".bubble")) {
+      if (b === hovered) { b.style.setProperty("--push-x", "0px"); b.style.setProperty("--push-y", "0px"); continue; }
+      const r = b.getBoundingClientRect();
+      let dx = r.left + r.width / 2 - hx, dy = r.top + r.height / 2 - hy;
+      const d = Math.hypot(dx, dy) || 1;
+      b.style.setProperty("--push-x", `${(dx / d) * PUSH}px`);
+      b.style.setProperty("--push-y", `${(dy / d) * PUSH}px`);
+    }
+  }
+  function reset() { col.querySelectorAll(".bubble").forEach(b => { b.style.removeProperty("--push-x"); b.style.removeProperty("--push-y"); }); }
+  col.querySelectorAll(".bubble").forEach(b => {
+    b.addEventListener("pointerenter", () => push(b));
+    b.addEventListener("focus", () => push(b));
+    b.addEventListener("pointerleave", reset);
+    b.addEventListener("blur", reset);
+  });
+});
+
 // ---------- Gallery ----------
 const grid = document.getElementById("grid");
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("buildCount").textContent = `${BUILDS.length} builds`;
 
 BUILDS.forEach((b, i) => {
+  if (b.wide) { grid.appendChild(wideCard(b)); return; }
   const card = document.createElement("article");
   card.className = "card";
   card.tabIndex = 0;
@@ -73,6 +99,38 @@ BUILDS.forEach((b, i) => {
   card.addEventListener("keydown", e => { if (e.key === "Enter") openLightbox(i, 0); });
   grid.appendChild(card);
 });
+
+// Wide card: spans the whole row, shows three photos, opens its own page.
+function wideCard(b) {
+  const card = document.createElement(b.page ? "a" : "article");
+  card.className = "card card-wide";
+  if (b.page) card.href = b.page;
+  if (b.glow) card.style.setProperty("--glow", b.glow);
+  const tags = (b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  const panels = b.images.slice(0, 3).map((src, n) =>
+    `<div class="wide-panel" data-glow="${esc((b.glows || [])[n] || b.glow || "")}"><img src="${sized(src, "h")}" alt="${esc(b.title)}" loading="lazy"></div>`).join("");
+  const count = b.count || b.images.length;
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="wide-strip">${panels}</div>
+      <div class="card-body wide-body">
+        <div>
+          ${b.date ? `<span class="card-date">${esc(b.date)}</span>` : ""}
+          <h3>${esc(b.title)}</h3>
+          ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
+          ${tags ? `<div class="tags">${tags}</div>` : ""}
+        </div>
+        ${b.page ? `<span class="wide-cta">See all ${count} photos <span aria-hidden="true">→</span></span>` : ""}
+      </div>
+    </div>`;
+  // the glow takes the colour of the photo under the mouse
+  card.querySelectorAll(".wide-panel").forEach(p => p.addEventListener("pointerenter", () => {
+    if (p.dataset.glow) card.style.setProperty("--glow", p.dataset.glow);
+  }));
+  card.addEventListener("pointerleave", () => b.glow && card.style.setProperty("--glow", b.glow));
+  if (!b.page) card.addEventListener("click", () => openLightbox(BUILDS.indexOf(b), 0));
+  return card;
+}
 
 // ---------- Spotlight glow on the cards ----------
 // Only the card under the mouse glows; the glow follows the cursor inside it.
@@ -112,7 +170,7 @@ function glowFromImage(img) {
   return `${r}, ${g}, ${b}`;
 }
 for (const card of grid.children) {
-  if (card.style.getPropertyValue("--glow")) continue;   // colour already set in builds.js
+  if (card.style.getPropertyValue("--glow") || !card.querySelector(".card-img img")) continue;   // colour already set in builds.js
   const src = card.querySelector(".card-img img").src;
   const probe = new Image();
   probe.crossOrigin = "anonymous";

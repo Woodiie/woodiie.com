@@ -1,3 +1,5 @@
-# Raw source videos: the site uses the compressed copies (e.g. videos/riftwood-bg.mp4)
+# Raw source files: the site uses the compressed copies
+# (videos/riftwood-bg.mp4 and images/riftwood/)
 videos/Riftwood_Mansion_Walkthrough.mp4
 videos/Riftwood_Background.mp4
+images/builds/riftwood_mansion/

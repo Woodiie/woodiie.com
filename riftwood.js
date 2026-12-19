@@ -1,0 +1,62 @@
+// Builds the Riftwood Mansion page from riftwood-data.js.
+// You shouldn't need to edit this file.
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const all = [];   // every photo in page order, for the big view
+const main = document.getElementById("rwSections");
+const index = document.getElementById("rwIndex");
+
+RIFTWOOD.forEach(section => {
+  const id = slug(section.title);
+  index.insertAdjacentHTML("beforeend", `<a href="#${id}">${esc(section.title)}</a>`);
+  const el = document.createElement("section");
+  el.className = "rw-section";
+  el.id = id;
+  el.innerHTML = `<div class="section-head"><h2>${esc(section.title)}</h2><p class="muted">${section.images.length} ${section.images.length === 1 ? "photo" : "photos"}</p></div><div class="rw-grid"></div>`;
+  const grid = el.querySelector(".rw-grid");
+  section.images.forEach(img => {
+    const n = all.length;
+    all.push({ src: `images/riftwood/${img.n}.jpg`, section: section.title, caption: img.caption });
+    const fig = document.createElement("figure");
+    fig.className = "rw-photo";
+    fig.tabIndex = 0;
+    fig.innerHTML = `<div class="rw-img"><img src="images/riftwood/${img.n}-thumb.jpg" alt="${esc(img.caption || section.title)}" loading="lazy"></div>${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ""}`;
+    fig.addEventListener("click", () => open(n));
+    fig.addEventListener("keydown", e => { if (e.key === "Enter") open(n); });
+    grid.appendChild(fig);
+  });
+  main.appendChild(el);
+});
+
+document.getElementById("rwStats").textContent = `${all.length} photos · ${RIFTWOOD.length} areas`;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---------- Big image view: arrows go through every photo on the page ----------
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+let cur = 0;
+function show() {
+  const p = all[cur];
+  lbImg.src = p.src;
+  lbImg.alt = p.caption || p.section;
+  document.getElementById("lbTitle").textContent = p.section;
+  document.getElementById("lbCount").textContent = `${cur + 1} / ${all.length}`;
+  document.getElementById("lbCaption").textContent = p.caption || "";
+  // load the neighbours early so flicking through feels instant
+  [cur + 1, cur - 1].forEach(i => { if (all[i]) new Image().src = all[i].src; });
+}
+function open(n) { cur = n; show(); lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false"); }
+function close() { lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
+function step(d) { cur = (cur + d + all.length) % all.length; show(); }
+document.getElementById("lbClose").onclick = close;
+document.getElementById("lbPrev").onclick = e => { e.stopPropagation(); step(-1); };
+document.getElementById("lbNext").onclick = e => { e.stopPropagation(); step(1); };
+lightbox.addEventListener("click", e => { if (e.target === lightbox) close(); });
+document.addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("open")) return;
+  if (e.key === "Escape") close();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});

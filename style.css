@@ -64,7 +64,13 @@ button { font: inherit; }
 .character-wrap { position: relative; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .character {
   height: min(62vh, calc(100vh - 370px), 620px); width: auto; display: block; position: relative; z-index: 1;
-  filter: drop-shadow(0 0 40px rgba(255, 205, 150, .18)) drop-shadow(0 20px 30px rgba(0,0,0,.5));
+  /* thin warm rim + soft halo, as if lit by the rays from above */
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 228, 185, .55))
+    drop-shadow(0 0 2px rgba(255, 220, 170, .6))
+    drop-shadow(0 0 14px rgba(255, 200, 140, .28))
+    drop-shadow(0 0 44px rgba(255, 190, 120, .16))
+    drop-shadow(0 20px 30px rgba(0,0,0,.5));
   animation: breathe 7s ease-in-out infinite;
 }
 .character-shadow { display: none;
@@ -75,7 +81,10 @@ button { font: inherit; }
 @keyframes breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 /* Bubbles */
-.bubbles { display: flex; flex-direction: column; justify-content: center; gap: clamp(.75rem, 3vh, 2rem); height: 100%; }
+.bubbles {
+  --base: clamp(90px, min(13vw, 17.5vh), 210px);   /* size of a normal bubble */
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(.75rem, 3vh, 2rem); height: 100%;
+}
 .bubbles-left { align-items: flex-end; padding-right: clamp(.5rem, 2.5vw, 3rem); }
 .bubbles-right { align-items: flex-start; padding-left: clamp(.5rem, 2.5vw, 3rem); }
 /* arc: the middle bubble sits further out than the top and bottom ones */
@@ -83,34 +92,41 @@ button { font: inherit; }
 .bubbles-right .bubble-middle { margin-left: clamp(1.5rem, 5vw, 5.5rem); }
 
 .bubble {
-  --size: clamp(90px, min(13vw, 17.5vh), 210px);
-  position: relative; width: var(--size); height: var(--size);
+  --size: var(--base);
+  --glow: 255, 200, 140;            /* set per bubble from its screenshot by main.js */
+  position: relative; width: var(--size); height: var(--size); flex-shrink: 0;
   border: none; background: none; padding: 0; cursor: pointer; color: var(--text);
   animation: float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+  translate: var(--push-x, 0) var(--push-y, 0);   /* nudged away by a hovered neighbour (main.js) */
+  transition: width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), translate .45s cubic-bezier(.2,.8,.2,1);
 }
+.bubble-middle { --size: calc(var(--base) * 1.35); }               /* middle bubbles ~35% bigger */
+/* while one bubble on a side is hovered, it becomes the biggest and the others make room */
+.bubbles:has(.bubble:hover, .bubble:focus-visible) .bubble { --size: calc(var(--base) * .85); }
+.bubbles:has(.bubble:hover, .bubble:focus-visible) .bubble-middle { --size: calc(var(--base) * 1.1); }
+.bubbles:has(.bubble:hover, .bubble:focus-visible) .bubble:is(:hover, :focus-visible) { --size: calc(var(--base) * 1.6); z-index: 2; }
+
 .bubble-img {
   position: absolute; inset: 0; border-radius: 50%;
   background-size: cover; background-position: center;
-  box-shadow: 0 0 0 2px rgba(255,225,190,.35), 0 0 30px rgba(255,200,140,.18), 0 12px 30px rgba(0,0,0,.5);
-  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 0 0 2px rgba(var(--glow), .6), 0 0 28px rgba(var(--glow), .28), 0 12px 30px rgba(0,0,0,.5);
+  transition: box-shadow .35s;
 }
 .bubble-img::after { /* glassy shine */
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.35), transparent 40%);
 }
 .bubble:hover .bubble-img, .bubble:focus-visible .bubble-img {
-  transform: scale(1.1);
-  box-shadow: 0 0 0 2px var(--accent), 0 0 40px rgba(255,200,140,.4), 0 14px 34px rgba(0,0,0,.55);
+  box-shadow: 0 0 0 2.5px rgba(var(--glow), .95), 0 0 50px rgba(var(--glow), .5), 0 16px 38px rgba(0,0,0,.55);
 }
 .bubble:focus-visible { outline: none; }
 .bubble-label {
   position: absolute; left: 50%; top: calc(100% + .6rem); transform: translateX(-50%) translateY(-4px);
   white-space: nowrap; font-size: .85rem; font-weight: 600;
-  background: rgba(14,11,10,.8); padding: .2rem .6rem; border-radius: 4px;
+  background: rgba(14,11,10,.8); padding: .2rem .6rem; border-radius: 4px; border: 1px solid rgba(var(--glow), .35);
   opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
 }
 .bubble:hover .bubble-label, .bubble:focus-visible .bubble-label { opacity: 1; transform: translateX(-50%) translateY(0); }
-.bubble-middle { --size: calc(clamp(90px, min(13vw, 17.5vh), 210px) * 1.35); } /* middle bubbles ~35% bigger */
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
 .hero-text { position: relative; z-index: 3; text-align: center; padding-bottom: 4.2rem; margin-top: -.5rem; pointer-events: none; }
@@ -238,10 +254,26 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   display: grid; place-items: center; border-radius: 50%;
   background: rgba(14,11,10,.55); color: #fff; border: 2px solid rgba(var(--glow), .8);
   backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  transition: transform .25s, background .25s;
+  transition: background .25s;
 }
 .card-play svg { width: 28px; height: 28px; margin-left: 3px; }
-.card:hover .card-play { transform: translate(-50%, -50%) scale(1.1); background: rgba(var(--glow), .35); }
+.card:hover .card-play { background: rgba(var(--glow), .35); }
+/* Wide card (e.g. Riftwood Mansion): whole row, three photos */
+.card-wide { grid-column: 1 / -1; display: block; text-decoration: none; color: inherit; }
+.wide-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(0,0,0,.4); }
+.wide-panel { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
+.wide-panel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+.wide-panel:hover img { transform: scale(1.05); }
+.wide-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.wide-body .card-note { max-width: 640px; }
+.wide-cta {
+  flex-shrink: 0; font-weight: 600; font-size: .92rem; color: rgb(var(--glow));
+  padding: .5rem 1rem; border-radius: 6px; border: 1px solid rgba(var(--glow), .45); background: rgba(var(--glow), .08);
+  transition: background .25s, border-color .25s;
+}
+.wide-cta span { display: inline-block; transition: transform .25s; }
+.card-wide:hover .wide-cta { background: rgba(var(--glow), .16); border-color: rgba(var(--glow), .8); }
+.card-wide:hover .wide-cta span { transform: translateX(3px); }
 .card-count {
   position: absolute; right: .6rem; bottom: .6rem; font-size: .75rem; font-weight: 600;
   background: rgba(14,11,10,.75); padding: .15rem .5rem; border-radius: 4px;
@@ -284,8 +316,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding: 0 1rem; }
   .bubbles { flex-direction: row; height: auto; justify-content: center; padding: 0 !important; gap: 1rem; }
   .bubbles .bubble-middle { margin: 0; }
-  .bubble { --size: 80px; }
-  .bubble-middle { --size: 104px; }
+  .bubbles { --base: 80px; }
   .bubbles { align-items: center !important; }
   .bubbles-left { margin-bottom: .75rem; } .bubbles-right { margin-top: .75rem; }
   .bubble-label { display: none; }
@@ -299,4 +330,48 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble, .character, .scroll-hint { animation: none; }
+  .bubble { transition: none; }
+}
+
+/* ================= Riftwood Mansion page ================= */
+.rw-page { --glow: 155, 206, 237; }
+.rw-hero { position: relative; min-height: 78vh; display: flex; flex-direction: column; overflow: hidden; }
+.rw-hero-media { position: absolute; inset: 0; }
+.rw-hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(14,11,10,.55), rgba(14,11,10,.35) 40%, var(--bg));
+}
+.rw-hero .nav { position: relative; z-index: 2; }
+.rw-hero-text { position: relative; z-index: 2; margin-top: auto; padding: 0 clamp(1.25rem, 5vw, 4rem) clamp(2rem, 6vh, 3.5rem); max-width: 1400px; width: 100%; margin-left: auto; margin-right: auto; }
+.rw-hero h1 { font-family: var(--pixel); font-weight: 400; letter-spacing: 1px; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.05; text-shadow: 0 4px 30px rgba(0,0,0,.6); margin-top: .6rem; }
+.rw-hero-text > p { color: #d8c9bb; margin-top: .4rem; }
+.rw-back { color: rgb(var(--glow)); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.rw-back:hover { text-decoration: underline; }
+.rw-index { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; max-width: 1100px; }
+.rw-index a {
+  font-size: .76rem; font-weight: 500; color: #e6d8ca; text-decoration: none;
+  padding: .22rem .65rem; border-radius: 999px;
+  background: rgba(255, 225, 190, .07); border: 1px solid rgba(255, 225, 190, .16);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: border-color .2s, color .2s;
+}
+.rw-index a:hover { color: #fff; border-color: rgba(var(--glow), .7); }
+
+#rwSections { max-width: 1400px; margin: 0 auto; padding: 1rem clamp(1.25rem, 5vw, 4rem) 3rem; }
+.rw-section { padding-top: clamp(2rem, 5vw, 3.5rem); scroll-margin-top: 1rem; }
+.rw-section .section-head { margin-bottom: 1.1rem; }
+.rw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.rw-photo { margin: 0; cursor: pointer; }
+.rw-photo:focus-visible { outline: 3px solid rgb(var(--glow)); outline-offset: 3px; border-radius: var(--radius); }
+.rw-img { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); box-shadow: 0 0 0 1px rgba(255,235,210,.08); transition: box-shadow .25s; }
+.rw-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+.rw-photo:hover .rw-img { box-shadow: 0 0 0 2px rgba(var(--glow), .7), 0 0 26px rgba(var(--glow), .18); }
+.rw-photo:hover .rw-img img { transform: scale(1.04); }
+.rw-photo figcaption { font-size: .86rem; color: var(--muted); margin-top: .45rem; line-height: 1.45; }
+.lb-caption { display: block; font-family: var(--body); font-size: .92rem; color: #d8c9bb; margin-top: .35rem; letter-spacing: 0; }
+.lb-caption:empty { display: none; }
+@media (max-width: 760px) {
+  .rw-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .rw-photo figcaption { font-size: .78rem; }
+  .rw-hero { min-height: 70vh; }
 }
