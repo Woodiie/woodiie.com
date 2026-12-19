@@ -269,7 +269,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 .wide-cta {
   flex-shrink: 0; font-weight: 600; font-size: .92rem; color: rgb(var(--glow));
   padding: .5rem 1rem; border-radius: 6px; border: 1px solid rgba(var(--glow), .45); background: rgba(var(--glow), .08);
-  transition: background .25s, border-color .25s;
+  transition: background .25s, border-color .25s, color .25s;
 }
 .wide-cta span { display: inline-block; transition: transform .25s; }
 .card-wide:hover .wide-cta { background: rgba(var(--glow), .16); border-color: rgba(var(--glow), .8); }
@@ -283,6 +283,8 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 .card-body-row > .card-pill { align-self: flex-end; }
 .card-pill { font-size: .8rem; padding: .35rem .75rem; white-space: nowrap; }
 .card:hover .card-pill { background: rgba(var(--glow), .16); border-color: rgba(var(--glow), .8); }
+/* hovering the button itself: colours swap (filled with the glow colour, dark text) */
+.card .wide-cta:hover, .card-wide .wide-cta:hover { background: rgb(var(--glow)); border-color: rgb(var(--glow)); color: #1a1311; }
 .card-count {
   position: absolute; right: .6rem; bottom: .6rem; font-size: .75rem; font-weight: 600;
   background: rgba(14,11,10,.75); padding: .15rem .5rem; border-radius: 4px;
