@@ -338,6 +338,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .themes { gap: .35rem; margin-top: .6rem; }
   .themes li { font-size: .72rem; padding: .18rem .6rem; }
   .grid { grid-template-columns: 1fr; }
+  .wide-strip { grid-template-columns: 1fr; } /* wide card: photos stacked on phones */
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble, .character, .scroll-hint { animation: none; }
