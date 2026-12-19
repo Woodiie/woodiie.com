@@ -184,6 +184,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   transform: translate(-50%, -50%) scale(1.15);               /* crop YouTube's edges */
   object-fit: cover;
 }
+.video-bg video { width: 100%; height: 100%; transform: translate(-50%, -50%); } /* own file: just cover the screen */
 .video-bg::after { /* darken + fade edges so the cards stay readable */
   content: ""; position: absolute; inset: 0;
   background:

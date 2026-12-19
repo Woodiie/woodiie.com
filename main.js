@@ -126,7 +126,7 @@ document.querySelectorAll("[data-discord]").forEach(btn => {
 
   function load() {
     if (v.file) {
-      holder.innerHTML = `<video src="${esc(v.file)}" autoplay muted loop playsinline></video>`;
+      holder.innerHTML = `<video src="${esc(v.file)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>`;
     } else {
       const id = encodeURIComponent(v.youtube);
       const start = parseInt(v.start, 10) || 0;

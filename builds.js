@@ -243,5 +243,6 @@ const BUILDS = [
 const BACKGROUND_VIDEO = {
   youtube: "c_rUnjPkbFg",
   start: 0,
-  file: ""
+  file: "videos/riftwood-bg.mp4",
+  poster: "images/riftwood-bg-poster.jpg"
 };
