@@ -54,7 +54,7 @@ const BUILDS = [
     tags: [],
     glow: "174, 194, 237",
     link: "",
-    bubble: false,
+    bubble: "left-bottom",
     images: [
       "images/builds/greenhouse-2025-1.jpg",
       "images/builds/glowing-tree-2025-2.jpg"
@@ -110,7 +110,7 @@ const BUILDS = [
     tags: ["Castle"],
     glow: "183, 218, 237",
     link: "",
-    bubble: true,
+    bubble: "right-bottom",
     images: [
       "images/builds/calcite-castle-1.jpg"
     ]
@@ -160,7 +160,7 @@ const BUILDS = [
     tags: [],
     glow: "237, 197, 139",
     link: "",
-    bubble: true,
+    bubble: false,
     images: [
       "images/builds/hall-of-fame-1.jpg"
     ]
