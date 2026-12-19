@@ -11,6 +11,10 @@ const RIFTWOOD = [
     "title": "Exterior",
     "images": [
       {
+        "n": "000a",
+        "caption": ""
+      },
+      {
         "n": "000",
         "caption": ""
       },
@@ -49,7 +53,7 @@ const RIFTWOOD = [
       },
       {
         "n": "008",
-        "caption": "Credit"
+        "caption": "The credits, right at the entrance!"
       },
       {
         "n": "009",
@@ -78,7 +82,7 @@ const RIFTWOOD = [
       },
       {
         "n": "014",
-        "caption": "There are multiple Gnomes hidden around the Mansion telling a sort of story"
+        "caption": "Beware! There are multiple gnomes hidden around the mansion, telling a sort of story!"
       }
     ]
   },
@@ -91,11 +95,11 @@ const RIFTWOOD = [
       },
       {
         "n": "016",
-        "caption": "Spying Footman Gnome"
+        "caption": "A spying footman gnome!"
       },
       {
         "n": "017",
-        "caption": "Grand Hall - Different Angle"
+        "caption": "The Grand Hall from a different angle!"
       },
       {
         "n": "018",
@@ -111,7 +115,7 @@ const RIFTWOOD = [
       },
       {
         "n": "021",
-        "caption": "Floor Decoration Terrarium"
+        "caption": "A floor decoration terrarium!"
       },
       {
         "n": "022",
@@ -124,7 +128,7 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "023",
-        "caption": "First doors to the left coming from the grand hall"
+        "caption": "The first doors to the left, coming from the Grand Hall!"
       },
       {
         "n": "024",
@@ -132,11 +136,11 @@ const RIFTWOOD = [
       },
       {
         "n": "025",
-        "caption": "Room No. 1"
+        "caption": "Room No. 1!"
       },
       {
         "n": "026",
-        "caption": "Room No. 2"
+        "caption": "Room No. 2!"
       }
     ]
   },
@@ -145,7 +149,7 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "027",
-        "caption": "Second doors to the left coming from the grand hall"
+        "caption": "The second doors to the left, coming from the Grand Hall!"
       },
       {
         "n": "028",
@@ -170,12 +174,12 @@ const RIFTWOOD = [
       },
       {
         "n": "032",
-        "caption": "Hungry Gnome"
+        "caption": "A hungry gnome!"
       }
     ]
   },
   {
-    "title": "Above Kitchen Wine... Attic",
+    "title": "Wine Attic Above the Kitchen",
     "images": [
       {
         "n": "033",
@@ -201,11 +205,11 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "036",
-        "caption": "Hall way leading across from the staircase up in Food Storage to The Dining Hall"
+        "caption": "The hallway leading across from the Food Storage staircase to the Dining Hall!"
       },
       {
         "n": "037",
-        "caption": "View down to the Ballroom and Bar"
+        "caption": "The view down to the Ballroom and Bar!"
       },
       {
         "n": "038",
@@ -213,7 +217,7 @@ const RIFTWOOD = [
       },
       {
         "n": "039",
-        "caption": "Second doors to the right coming from the grand hall"
+        "caption": "The second doors to the right, coming from the Grand Hall!"
       },
       {
         "n": "040",
@@ -225,7 +229,7 @@ const RIFTWOOD = [
       },
       {
         "n": "042",
-        "caption": "The Bar"
+        "caption": "The Bar!"
       },
       {
         "n": "043",
@@ -233,11 +237,11 @@ const RIFTWOOD = [
       },
       {
         "n": "044",
-        "caption": "Ballroom floor"
+        "caption": "The Ballroom floor!"
       },
       {
         "n": "045",
-        "caption": "Upper part of the Ballroom"
+        "caption": "The upper part of the Ballroom!"
       }
     ]
   },
@@ -246,11 +250,11 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "046",
-        "caption": "First doors to the right coming from the grand hall"
+        "caption": "The first doors to the right, coming from the Grand Hall!"
       },
       {
         "n": "047",
-        "caption": "Garden with a statue holding up a bridge"
+        "caption": "A garden with a statue holding up a bridge!"
       },
       {
         "n": "048",
@@ -267,7 +271,7 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "050",
-        "caption": "First doors on the upper path to the left coming from the grand hall staircase"
+        "caption": "The first doors on the upper path to the left, coming from the Grand Hall staircase!"
       },
       {
         "n": "051",
@@ -296,7 +300,7 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "056",
-        "caption": "Secret painting doorway leading into a sacrificial cult room"
+        "caption": "A secret painting doorway, leading into a sacrificial cult room!"
       },
       {
         "n": "057",
@@ -308,7 +312,7 @@ const RIFTWOOD = [
       },
       {
         "n": "059",
-        "caption": ""
+        "caption": "The stairs leading up to the Terrace Gardens!"
       }
     ]
   },
@@ -329,7 +333,7 @@ const RIFTWOOD = [
       },
       {
         "n": "063",
-        "caption": "Spying Gnome riding a bird"
+        "caption": "A spying gnome riding a bird!"
       },
       {
         "n": "064",
@@ -342,19 +346,19 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "065",
-        "caption": "First floor of the Observatory"
+        "caption": "The first floor of the Observatory!"
       },
       {
         "n": "066",
-        "caption": "Observatory rotating mekanism"
+        "caption": "The Observatory's rotating mechanism!"
       },
       {
         "n": "067",
-        "caption": "Observatory viewing room"
+        "caption": "The Observatory viewing room!"
       },
       {
         "n": "068",
-        "caption": "Close up of the Observatory from the outside"
+        "caption": "A close-up of the Observatory from the outside!"
       }
     ]
   },
@@ -367,7 +371,7 @@ const RIFTWOOD = [
       },
       {
         "n": "070",
-        "caption": "First doors on the upper path to the right coming from the grand hall staircase"
+        "caption": "The first doors on the upper path to the right, coming from the Grand Hall staircase!"
       },
       {
         "n": "071",
@@ -383,7 +387,7 @@ const RIFTWOOD = [
       },
       {
         "n": "074",
-        "caption": "Complete with food on the table"
+        "caption": "Complete with food on the table!"
       },
       {
         "n": "075",
@@ -400,15 +404,15 @@ const RIFTWOOD = [
     "images": [
       {
         "n": "077",
-        "caption": "Bridge leading to the Wizard Tower"
+        "caption": "The bridge leading to the Wizard Tower!"
       },
       {
         "n": "078",
-        "caption": "First Floor"
+        "caption": "The first floor!"
       },
       {
         "n": "079",
-        "caption": "Second Floor"
+        "caption": "The second floor!"
       },
       {
         "n": "080",
@@ -416,7 +420,7 @@ const RIFTWOOD = [
       },
       {
         "n": "081",
-        "caption": "Main Floor"
+        "caption": "The main floor!"
       },
       {
         "n": "082",
@@ -433,15 +437,15 @@ const RIFTWOOD = [
     ]
   },
   {
-    "title": "Mansion Lords Study",
+    "title": "Mansion Lord's Study",
     "images": [
       {
         "n": "085",
-        "caption": "Staircase on the upper path to the right coming from the grand hall staircase"
+        "caption": "The staircase on the upper path to the right, coming from the Grand Hall staircase!"
       },
       {
         "n": "086",
-        "caption": "Gnome riding a spider mount"
+        "caption": "A gnome riding a spider mount!"
       },
       {
         "n": "087",
@@ -449,7 +453,7 @@ const RIFTWOOD = [
       },
       {
         "n": "088",
-        "caption": ""
+        "caption": "A map of the Town of Vinova!"
       },
       {
         "n": "089",
@@ -481,11 +485,11 @@ const RIFTWOOD = [
       },
       {
         "n": "096",
-        "caption": "The Great Break Out - 2 Gnomes breaking out their captive comrade with a Spider mount"
+        "caption": "The Great Break Out: two gnomes breaking out their captive comrade with a spider mount!"
       },
       {
         "n": "097",
-        "caption": "The Studys Window looking down on the Grand Hall"
+        "caption": "The Study's window, looking down on the Grand Hall!"
       },
       {
         "n": "098",
@@ -510,7 +514,7 @@ const RIFTWOOD = [
       },
       {
         "n": "102",
-        "caption": "Book with knowledge gathered on the Gnomes"
+        "caption": "A book with knowledge gathered on the gnomes!"
       },
       {
         "n": "103",
@@ -518,16 +522,16 @@ const RIFTWOOD = [
       },
       {
         "n": "104",
-        "caption": "Guess who has it"
+        "caption": "Guess who has it!"
       }
     ]
   },
   {
-    "title": "Mansion Lords Suite",
+    "title": "Mansion Lord's Suite",
     "images": [
       {
         "n": "105",
-        "caption": "Staircase leading up from the 3rd floor to the 4th"
+        "caption": "The staircase leading up from the 3rd floor to the 4th!"
       },
       {
         "n": "106",
@@ -547,7 +551,7 @@ const RIFTWOOD = [
       },
       {
         "n": "110",
-        "caption": "Mansion Lords Suite Lounge Room"
+        "caption": "The Mansion Lord's Suite lounge room!"
       },
       {
         "n": "111",
@@ -571,7 +575,7 @@ const RIFTWOOD = [
       },
       {
         "n": "120",
-        "caption": "Mansion Lords Suite Bedroom"
+        "caption": "The Mansion Lord's Suite bedroom!"
       },
       {
         "n": "121",
@@ -583,12 +587,12 @@ const RIFTWOOD = [
       },
       {
         "n": "123",
-        "caption": "Opposite side of the room from the doorway to the Mansion Lords Suite"
+        "caption": "The opposite side of the room, seen from the doorway to the Mansion Lord's Suite!"
       }
     ]
   },
   {
-    "title": "Mansion Lords Vault",
+    "title": "Mansion Lord's Vault",
     "images": [
       {
         "n": "116",
@@ -596,7 +600,7 @@ const RIFTWOOD = [
       },
       {
         "n": "117",
-        "caption": "Gnome admiring all the treasures"
+        "caption": "A gnome admiring all the treasures!"
       },
       {
         "n": "118",
@@ -638,7 +642,7 @@ const RIFTWOOD = [
       },
       {
         "n": "129",
-        "caption": "Storage and Utility area"
+        "caption": "The storage and utility area!"
       },
       {
         "n": "130",
@@ -647,7 +651,7 @@ const RIFTWOOD = [
     ]
   },
   {
-    "title": "Flight Entry Way",
+    "title": "Flight Entryway",
     "images": [
       {
         "n": "131",
@@ -677,15 +681,15 @@ const RIFTWOOD = [
       },
       {
         "n": "135",
-        "caption": "Tunnel and maincart for getting into the Mansion and stealing items and treasures"
+        "caption": "A tunnel and minecart for sneaking into the mansion and stealing items and treasures!"
       },
       {
         "n": "136",
-        "caption": "Gnome carrying some recent treasures"
+        "caption": "A gnome carrying some recent treasures!"
       },
       {
         "n": "137",
-        "caption": "Close up of the tiny houses and extra storage"
+        "caption": "A close-up of the tiny houses and extra storage!"
       }
     ]
   }

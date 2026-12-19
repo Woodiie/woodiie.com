@@ -77,22 +77,25 @@ BUILDS.forEach((b, i) => {
   card.className = "card";
   card.tabIndex = 0;
   if (b.glow) card.style.setProperty("--glow", b.glow);
-  const count = b.video ? `<span class="card-count">▶ Video</span>`
-    : b.images.length > 1 ? `<span class="card-count">${b.images.length} photos</span>` : "";
+  const count = b.video ? `<span class="wide-cta card-pill">▶ Video</span>`
+    : b.images.length > 1 ? `<span class="wide-cta card-pill">${b.images.length} photos</span>` : "";
   const play = b.video ? `<span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>` : "";
   const tags = (b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   card.innerHTML = `
     <div class="card-inner">
       <div class="card-img">
         <img src="${sized(b.images[0], "h")}" alt="${esc(b.title)}" loading="lazy">
-        ${count}${play}
+        ${play}
       </div>
-      <div class="card-body">
-        ${b.date ? `<span class="card-date">${esc(b.date)}</span>` : ""}
-        <h3>${esc(b.title)}</h3>
-        ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
-        ${tags ? `<div class="tags">${tags}</div>` : ""}
-        ${b.link ? `<a class="card-link" href="${esc(b.link)}" target="_blank" rel="noopener">More screenshots ↗</a>` : ""}
+      <div class="card-body card-body-row">
+        <div>
+          ${b.date ? `<span class="card-date">${esc(b.date)}</span>` : ""}
+          <h3>${esc(b.title)}</h3>
+          ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
+          ${tags ? `<div class="tags">${tags}</div>` : ""}
+          ${b.link ? `<a class="card-link" href="${esc(b.link)}" target="_blank" rel="noopener">More screenshots ↗</a>` : ""}
+        </div>
+        ${count}
       </div>
     </div>`;
   card.addEventListener("click", e => { if (!e.target.closest("a")) openLightbox(i, 0); });

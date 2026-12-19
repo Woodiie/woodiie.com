@@ -2,7 +2,7 @@
 //  YOUR BUILDS: edit this list to add, remove or reorder builds.
 //
 //  title   – name of the build
-//  date    – optional, e.g. "August 2024" ("" for none)
+//  date    – optional, e.g. "2024" ("" for none). Cards are listed newest first.
 //  note    – small text on the card: server address, who it was for,
 //            a short description… ("" for none)
 //  tags    – small labels on the card, e.g. ["Spawn", "Interior"]
@@ -26,7 +26,7 @@
 const BUILDS = [
   {
     title: "The Casino",
-    date: "May 2026",
+    date: "2026",
     note: "Made on The Yard's Minecraft fan-server!",
     tags: [],
     glow: "237, 203, 183",
@@ -39,7 +39,7 @@ const BUILDS = [
   },
   {
     title: "Amethyst Tree",
-    date: "June 2025",
+    date: "2025",
     note: "",
     tags: [],
     glow: "214, 160, 237",
@@ -51,7 +51,7 @@ const BUILDS = [
   },
   {
     title: "Amethyst Tree Spawn",
-    date: "June 2025",
+    date: "2025",
     note: "",
     tags: [],
     glow: "174, 194, 237",
@@ -63,8 +63,23 @@ const BUILDS = [
     ]
   },
   {
+    title: "MajestyPVP Spawn",
+    date: "2024",
+    note: "",
+    tags: ["Spawn"],
+    glow: "237, 193, 172",
+    link: "",
+    bubble: true,
+    images: [
+      "images/builds/majestypvp-1.jpg",
+      "images/builds/majestypvp-2.jpg",
+      "images/builds/majestypvp-3.jpg",
+      "images/builds/majestypvp-4.jpg"
+    ]
+  },
+  {
     title: "Jade Cliffs Spawn",
-    date: "August 2024",
+    date: "2024",
     note: "",
     tags: ["Spawn"],
     glow: "237, 171, 130",
@@ -79,7 +94,7 @@ const BUILDS = [
   },
   {
     title: "The Hand of Truth",
-    date: "",
+    date: "2023",
     note: "A fan video I made for Hat Films!",
     tags: ["Video"],
     glow: "240, 220, 110",
@@ -91,8 +106,27 @@ const BUILDS = [
     ]
   },
   {
+    title: "Riftwood Mansion",
+    date: "2022",
+    note: "139 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
+    tags: ["Mansion", "Interiors", "Fantasy"],
+    glow: "237, 131, 97",
+    link: "",
+    bubble: false,
+    // wide card across the whole row, with three photos; opens its own page
+    wide: true,
+    page: "riftwood.html",
+    count: 139,
+    images: [
+      "images/riftwood/000a.jpg",
+      "images/riftwood/017.jpg",
+      "images/riftwood/093.jpg"
+    ],
+    glows: ["237, 131, 97", "237, 190, 130", "237, 142, 93"]
+  },
+  {
     title: "Calcite Castle",
-    date: "",
+    date: "2022",
     note: "",
     tags: ["Castle"],
     glow: "183, 218, 237",
@@ -103,27 +137,8 @@ const BUILDS = [
     ]
   },
   {
-    title: "Riftwood Mansion",
-    date: "",
-    note: "138 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
-    tags: ["Mansion", "Interiors", "Fantasy"],
-    glow: "237, 174, 142",
-    link: "",
-    bubble: false,
-    // wide card across the whole row, with three photos; opens its own page
-    wide: true,
-    page: "riftwood.html",
-    count: 138,
-    images: [
-      "images/riftwood/000.jpg",
-      "images/riftwood/017.jpg",
-      "images/riftwood/093.jpg"
-    ],
-    glows: ["237, 174, 142", "237, 190, 130", "237, 142, 93"]
-  },
-  {
     title: "Blockshop",
-    date: "November 2022",
+    date: "2022",
     note: "",
     tags: ["Shop"],
     glow: "201, 237, 114",
@@ -143,23 +158,8 @@ const BUILDS = [
     ]
   },
   {
-    title: "MajestyPVP Spawn",
-    date: "",
-    note: "",
-    tags: ["Spawn"],
-    glow: "237, 193, 172",
-    link: "",
-    bubble: true,
-    images: [
-      "images/builds/majestypvp-1.jpg",
-      "images/builds/majestypvp-2.jpg",
-      "images/builds/majestypvp-3.jpg",
-      "images/builds/majestypvp-4.jpg"
-    ]
-  },
-  {
     title: "Cherry Grove Crates Area",
-    date: "",
+    date: "2021",
     note: "",
     tags: ["Crates"],
     glow: "237, 152, 126",
@@ -170,20 +170,8 @@ const BUILDS = [
     ]
   },
   {
-    title: "Hall of Fame",
-    date: "",
-    note: "",
-    tags: [],
-    glow: "237, 197, 139",
-    link: "",
-    bubble: false,
-    images: [
-      "images/builds/hall-of-fame-1.jpg"
-    ]
-  },
-  {
     title: "Towny Spawn",
-    date: "",
+    date: "2020",
     note: "",
     tags: ["Spawn", "Town"],
     glow: "161, 194, 237",
@@ -194,20 +182,8 @@ const BUILDS = [
     ]
   },
   {
-    title: "Duels Entrance",
-    date: "",
-    note: "",
-    tags: ["Duels"],
-    glow: "180, 205, 237",
-    link: "",
-    bubble: false,
-    images: [
-      "images/builds/duels-1.jpg"
-    ]
-  },
-  {
     title: "Server Spawn",
-    date: "",
+    date: "2019",
     note: "",
     tags: ["Spawn"],
     glow: "131, 197, 237",
@@ -219,7 +195,7 @@ const BUILDS = [
   },
   {
     title: "First Palace",
-    date: "",
+    date: "2018",
     note: "",
     tags: ["Palace"],
     glow: "189, 209, 237",
@@ -240,6 +216,30 @@ const BUILDS = [
     images: [
       "images/builds/oriental-fantasy-1.jpg",
       "images/builds/oriental-fantasy-2.jpg"
+    ]
+  },
+  {
+    title: "Duels Entrance",
+    date: "",
+    note: "",
+    tags: ["Duels"],
+    glow: "180, 205, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/duels-1.jpg"
+    ]
+  },
+  {
+    title: "Hall of Fame",
+    date: "",
+    note: "",
+    tags: [],
+    glow: "237, 197, 139",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/hall-of-fame-1.jpg"
     ]
   }
 ];
