@@ -103,7 +103,7 @@
   hero.addEventListener("pointermove", e => {
     const r = hero.getBoundingClientRect();
     mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    if (lastX !== null) spinVel += ((mouse.x - lastX) / W) * 0.06;
+    if (lastX !== null) spinVel += ((mouse.x - lastX) / W) * 0.03;
     lastX = mouse.x;
   });
   hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; lastX = null; });
@@ -115,7 +115,7 @@
 
   function frame(ms) {
     const t = ms / 1000;
-    spinVel = Math.max(-0.02, Math.min(0.02, spinVel)) * 0.95;   // limit, then let it coast to a stop
+    spinVel = Math.max(-0.01, Math.min(0.01, spinVel)) * 0.95;   // limit, then let it coast to a stop
     if (!reduceMotion) spin += spinVel;
 
     if (raysOk) {
