@@ -9,6 +9,8 @@
 //  glow    – colour of the card's glow as "red, green, blue" (0–255),
 //            picked from the screenshot. Leave "" to pick it automatically.
 //  link    – optional link shown on the card ("" for none)
+//  video   – optional video file, e.g. "videos/my-video.mp4". The card then
+//            plays it when opened; the first image is used as its cover.
 //  images  – one or more image addresses. The FIRST one is the cover.
 //            Use files in images/builds/ (each needs a small "-thumb.jpg" copy
 //            next to it, e.g. my-build-1.jpg + my-build-1-thumb.jpg), or Imgur links.
@@ -18,9 +20,9 @@
 
 const BUILDS = [
   {
-    title: "Untitled build (2026)",
+    title: "The Casino",
     date: "May 2026",
-    note: "",
+    note: "Made on The Yard's Minecraft server for fans",
     tags: [],
     glow: "237, 203, 183",
     link: "",
@@ -31,7 +33,7 @@ const BUILDS = [
     ]
   },
   {
-    title: "Untitled build (2025)",
+    title: "Amethyst Tree",
     date: "June 2025",
     note: "",
     tags: [],
@@ -44,7 +46,7 @@ const BUILDS = [
     ]
   },
   {
-    title: "Untitled build (2025)",
+    title: "Amethyst Tree Spawn",
     date: "June 2025",
     note: "",
     tags: [],
@@ -68,6 +70,19 @@ const BUILDS = [
       "images/builds/jade-cliffs-2.jpg",
       "images/builds/jade-cliffs-3.jpg",
       "images/builds/jade-cliffs-4.jpg"
+    ]
+  },
+  {
+    title: "The Hand of Truth",
+    date: "",
+    note: "A fan video I made for Hat Films",
+    tags: ["Video"],
+    glow: "240, 220, 110",
+    link: "",
+    bubble: false,
+    video: "videos/The Hand of Truth.mp4",
+    images: [
+      "images/builds/hand-of-truth-1.jpg"
     ]
   },
   {

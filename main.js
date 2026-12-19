@@ -39,13 +39,15 @@ BUILDS.forEach((b, i) => {
   card.className = "card";
   card.tabIndex = 0;
   if (b.glow) card.style.setProperty("--glow", b.glow);
-  const count = b.images.length > 1 ? `<span class="card-count">${b.images.length} photos</span>` : "";
+  const count = b.video ? `<span class="card-count">▶ Video</span>`
+    : b.images.length > 1 ? `<span class="card-count">${b.images.length} photos</span>` : "";
+  const play = b.video ? `<span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>` : "";
   const tags = (b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   card.innerHTML = `
     <div class="card-inner">
       <div class="card-img">
         <img src="${sized(b.images[0], "h")}" alt="${esc(b.title)}" loading="lazy">
-        ${count}
+        ${count}${play}
       </div>
       <div class="card-body">
         ${b.date ? `<span class="card-date">${esc(b.date)}</span>` : ""}
@@ -145,22 +147,32 @@ document.querySelectorAll("[data-discord]").forEach(btn => {
 // ---------- Lightbox ----------
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lbImg");
+const lbVideo = document.getElementById("lbVideo");
 let curBuild = 0, curImg = 0;
 
 function show() {
   const b = BUILDS[curBuild];
-  lbImg.src = b.images[curImg];
-  lbImg.alt = b.title;
+  if (b.video) {
+    lbImg.style.display = "none"; lbVideo.style.display = "";
+    lbVideo.poster = b.images[0];
+    if (lbVideo.getAttribute("src") !== encodeURI(b.video)) lbVideo.src = encodeURI(b.video);
+    lbVideo.play().catch(() => {});
+  } else {
+    lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); lbVideo.style.display = "none";
+    lbImg.style.display = "";
+    lbImg.src = b.images[curImg];
+    lbImg.alt = b.title;
+  }
   const sub = (b.tags || []).find(t => t === "Interior" || t === "Exterior");
   document.getElementById("lbTitle").textContent = sub ? `${b.title} · ${sub}` : b.title;
   document.getElementById("lbCount").textContent = b.images.length > 1 ? `${curImg + 1} / ${b.images.length}` : "";
-  const multi = b.images.length > 1;
+  const multi = !b.video && b.images.length > 1;
   document.getElementById("lbPrev").style.display = multi ? "" : "none";
   document.getElementById("lbNext").style.display = multi ? "" : "none";
 }
 function step(d) { const n = BUILDS[curBuild].images.length; curImg = (curImg + d + n) % n; show(); }
 function openLightbox(b, i) { curBuild = b; curImg = i; show(); lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false"); }
-function closeLightbox() { lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
+function closeLightbox() { lbVideo.pause(); lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
 
 document.getElementById("lbClose").onclick = closeLightbox;
 document.getElementById("lbPrev").onclick = e => { e.stopPropagation(); step(-1); };
