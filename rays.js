@@ -1,0 +1,168 @@
+// Light rays + floating dust for the start page.
+// Rays: a small WebGL shader. Dust: a 2D canvas on top.
+// Hover makes nearby dust sparkle, click sends a ripple.
+
+(function () {
+  const hero = document.querySelector(".hero");
+  const glCanvas = document.getElementById("rays");
+  const dustCanvas = document.getElementById("dust");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Rays (WebGL) ----------
+  const gl = glCanvas.getContext("webgl", { premultipliedAlpha: false, antialias: false });
+  let raysOk = !!gl;
+  let uTime, uRes, uMouse;
+
+  if (raysOk) {
+    const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+    const fs = `
+      precision mediump float;
+      uniform vec2 res; uniform float t; uniform vec2 mouse;
+      float hash(float n){ return fract(sin(n)*43758.5453); }
+      float noise(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(hash(i),hash(i+1.),f); }
+      void main(){
+        vec2 uv = gl_FragCoord.xy / res;
+        vec2 src = vec2(0.5 + (mouse.x-0.5)*0.06, 1.18);        // light source above the top edge
+        vec2 d = uv - src; d.x *= res.x/res.y;
+        float ang = atan(d.x, -d.y);                             // 0 = straight down
+        float dist = length(d);
+        // layered rays that slowly shift
+        float r = 0.0;
+        r += noise(ang*7.0  + t*0.12) * 0.5;
+        r += noise(ang*19.0 - t*0.20) * 0.32;
+        r += noise(ang*43.0 + t*0.31) * 0.18;
+        r = smoothstep(0.25, 0.95, r);
+        float spread = smoothstep(0.9, 0.0, abs(ang));           // cone of light around the centre
+        float fall = exp(-dist*0.55);
+        float core = exp(-pow(abs(ang)*2.2,2.0)) * exp(-dist*0.7) * 0.5; // soft central glow
+        float light = (r*spread*fall*0.85 + core) * (1.0 - smoothstep(0.9, 1.6, dist)*0.6);
+        vec3 warm = vec3(1.0, 0.86, 0.66);
+        gl_FragColor = vec4(warm, clamp(light * 1.3, 0., 1.));
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) raysOk = false;
+    else {
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      uTime = gl.getUniformLocation(prog, "t");
+      uRes = gl.getUniformLocation(prog, "res");
+      uMouse = gl.getUniformLocation(prog, "mouse");
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    }
+  }
+  if (!raysOk) hero.classList.add("no-webgl");
+
+  // ---------- Dust (2D canvas) ----------
+  const ctx = dustCanvas.getContext("2d");
+  let W = 0, H = 0, dpr = 1;
+  const mouse = { x: -9999, y: -9999, nx: 0.5 };
+  const ripples = [];
+  let dust = [];
+
+  function makeDust() {
+    const count = Math.round(Math.min(160, (W * H) / 9000));
+    dust = Array.from({ length: count }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.6 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: -0.05 - Math.random() * 0.18,
+      tw: Math.random() * Math.PI * 2,
+      glow: 0,
+      px: 0, py: 0
+    }));
+  }
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width; H = rect.height;
+    for (const c of [glCanvas, dustCanvas]) {
+      c.width = Math.round(W * (c === glCanvas ? Math.min(dpr, 1) : dpr));
+      c.height = Math.round(H * (c === glCanvas ? Math.min(dpr, 1) : dpr));
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (raysOk) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    makeDust();
+  }
+
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.nx = mouse.x / W;
+  });
+  hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  hero.addEventListener("click", e => {
+    if (e.target.closest(".bubble, a, button")) return;
+    const r = hero.getBoundingClientRect();
+    ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, rad: 0, life: 1 });
+  });
+
+  let smoothMx = 0.5;
+  function frame(ms) {
+    const t = ms / 1000;
+    smoothMx += (mouse.nx - smoothMx) * 0.03;
+
+    if (raysOk) {
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uTime, reduceMotion ? 0 : t);
+      gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
+      gl.uniform2f(uMouse, smoothMx, 0.5);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    for (const rp of ripples) { rp.rad += 6; rp.life -= 0.018; }
+    while (ripples.length && ripples[0].life <= 0) ripples.shift();
+
+    for (const p of dust) {
+      if (!reduceMotion) {
+        p.x += p.vx; p.y += p.vy; p.tw += 0.03;
+        // ripple push
+        for (const rp of ripples) {
+          const dx = p.x - rp.x, dy = p.y - rp.y, d = Math.hypot(dx, dy);
+          if (Math.abs(d - rp.rad) < 30 && d > 0) { const f = 2.2 * rp.life; p.px += dx / d * f; p.py += dy / d * f; p.glow = 1; }
+        }
+        p.x += p.px; p.y += p.py; p.px *= 0.9; p.py *= 0.9;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      }
+      // sparkle near the mouse
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < 130) p.glow = Math.min(1, p.glow + 0.08 * (1 - md / 130));
+      p.glow *= 0.97;
+
+      // brighter inside the light cone
+      const cone = Math.max(0, 1 - Math.abs(p.x / W - 0.5) * 2.2) * (1 - p.y / H * 0.6);
+      const a = 0.15 + cone * 0.45 + 0.25 * Math.sin(p.tw) * 0.5 + p.glow * 0.6;
+      const r = p.r * (1 + p.glow * 1.4);
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255, 226, 184, ${Math.min(a, 1)})`;
+      if (p.glow > 0.15) { ctx.shadowColor = "rgba(255,210,150,0.9)"; ctx.shadowBlur = 10 * p.glow; } else ctx.shadowBlur = 0;
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    for (const rp of ripples) {
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(255, 220, 170, ${rp.life * 0.35})`;
+      ctx.lineWidth = 1.5;
+      ctx.arc(rp.x, rp.y, rp.rad, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
