@@ -14,19 +14,31 @@ function sized(url, size) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- Bubbles on the start page ----------
-const bubbleBuilds = BUILDS.map((b, i) => ({ ...b, index: i })).filter(b => b.bubble).slice(0, 6);
-bubbleBuilds.forEach((b, n) => {
-  const side = n % 2 === 0 ? "bubblesLeft" : "bubblesRight";
+// Six spots, three on each side. Builds with a spot name go there;
+// builds with bubble: true fill the spots that are still free.
+const SPOTS = ["left-top", "left-middle", "left-bottom", "right-top", "right-middle", "right-bottom"];
+const FILL_ORDER = ["left-top", "right-top", "left-bottom", "right-bottom", "left-middle", "right-middle"];
+const spotOf = {};
+BUILDS.forEach((b, i) => { if (SPOTS.includes(b.bubble) && !(b.bubble in spotOf)) spotOf[b.bubble] = i; });
+BUILDS.forEach((b, i) => {
+  if (b.bubble !== true) return;
+  const free = FILL_ORDER.find(s => !(s in spotOf));
+  if (free) spotOf[free] = i;
+});
+SPOTS.forEach((spot, n) => {
+  if (!(spot in spotOf)) return;
+  const index = spotOf[spot], b = BUILDS[index];
+  const [side, pos] = spot.split("-");
   const el = document.createElement("button");
-  el.className = "bubble";
+  el.className = `bubble bubble-${pos}`;
   el.style.setProperty("--delay", `${(n * 0.9) % 5}s`);
   el.style.setProperty("--dur", `${6 + (n % 3)}s`);
   el.innerHTML = `
     <span class="bubble-img" style="background-image:url('${sized(b.images[0], "l")}')"></span>
     <span class="bubble-label">${esc(b.title)}</span>`;
   el.setAttribute("aria-label", `Open ${b.title}`);
-  el.addEventListener("click", () => openLightbox(b.index, 0));
-  document.getElementById(side).appendChild(el);
+  el.addEventListener("click", () => openLightbox(index, 0));
+  document.getElementById(side === "left" ? "bubblesLeft" : "bubblesRight").appendChild(el);
 });
 
 // ---------- Gallery ----------

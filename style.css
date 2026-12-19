@@ -79,11 +79,11 @@ button { font: inherit; }
 .bubbles-left { align-items: flex-end; padding-right: clamp(.5rem, 2.5vw, 3rem); }
 .bubbles-right { align-items: flex-start; padding-left: clamp(.5rem, 2.5vw, 3rem); }
 /* arc: the middle bubble sits further out than the top and bottom ones */
-.bubbles-left .bubble:nth-child(2) { margin-right: clamp(2rem, 6vw, 6.5rem); }
-.bubbles-right .bubble:nth-child(2) { margin-left: clamp(2rem, 6vw, 6.5rem); }
+.bubbles-left .bubble-middle { margin-right: clamp(1.5rem, 5vw, 5.5rem); }
+.bubbles-right .bubble-middle { margin-left: clamp(1.5rem, 5vw, 5.5rem); }
 
 .bubble {
-  --size: clamp(100px, min(14.5vw, 21vh), 230px);
+  --size: clamp(90px, min(13vw, 17.5vh), 210px);
   position: relative; width: var(--size); height: var(--size);
   border: none; background: none; padding: 0; cursor: pointer; color: var(--text);
   animation: float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
@@ -110,6 +110,7 @@ button { font: inherit; }
   opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
 }
 .bubble:hover .bubble-label, .bubble:focus-visible .bubble-label { opacity: 1; transform: translateX(-50%) translateY(0); }
+.bubble-middle { --size: calc(clamp(90px, min(13vw, 17.5vh), 210px) * 1.35); } /* middle bubbles ~35% bigger */
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
 .hero-text { position: relative; z-index: 3; text-align: center; padding-bottom: 4.2rem; margin-top: -.5rem; pointer-events: none; }
@@ -282,8 +283,11 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 @media (max-width: 760px) {
   .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding: 0 1rem; }
   .bubbles { flex-direction: row; height: auto; justify-content: center; padding: 0 !important; gap: 1rem; }
-  .bubbles-left .bubble:nth-child(2), .bubbles-right .bubble:nth-child(2) { margin: 0; }
-  .bubble { --size: 84px; }
+  .bubbles .bubble-middle { margin: 0; }
+  .bubble { --size: 80px; }
+  .bubble-middle { --size: 104px; }
+  .bubbles { align-items: center !important; }
+  .bubbles-left { margin-bottom: .75rem; } .bubbles-right { margin-top: .75rem; }
   .bubble-label { display: none; }
   .character { height: 42vh; }
   .character-shadow { display: none; }

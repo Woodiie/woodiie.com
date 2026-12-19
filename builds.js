@@ -14,8 +14,11 @@
 //  images  – one or more image addresses. The FIRST one is the cover.
 //            Use files in images/builds/ (each needs a small "-thumb.jpg" copy
 //            next to it, e.g. my-build-1.jpg + my-build-1-thumb.jpg), or Imgur links.
-//  bubble  – true = show this build as a floating bubble on the start page
-//            (the first 6 with bubble: true are used, 3 on each side)
+//  bubble  – show this build as a floating bubble on the start page:
+//            "left-top", "left-middle", "left-bottom",
+//            "right-top", "right-middle" or "right-bottom" pins it to a spot
+//            (the middle ones are bigger); true fills any spot left free;
+//            false = no bubble. There are 6 spots.
 // ============================================================
 
 const BUILDS = [
@@ -39,10 +42,9 @@ const BUILDS = [
     tags: [],
     glow: "214, 160, 237",
     link: "",
-    bubble: false,
+    bubble: "left-middle",
     images: [
-      "images/builds/glowing-tree-2025-1.jpg",
-      "images/builds/glowing-tree-2025-2.jpg"
+      "images/builds/glowing-tree-2025-1.jpg"
     ]
   },
   {
@@ -54,7 +56,8 @@ const BUILDS = [
     link: "",
     bubble: false,
     images: [
-      "images/builds/greenhouse-2025-1.jpg"
+      "images/builds/greenhouse-2025-1.jpg",
+      "images/builds/glowing-tree-2025-2.jpg"
     ]
   },
   {
@@ -64,7 +67,7 @@ const BUILDS = [
     tags: ["Spawn"],
     glow: "237, 171, 130",
     link: "",
-    bubble: true,
+    bubble: "right-middle",
     images: [
       "images/builds/jade-cliffs-1.jpg",
       "images/builds/jade-cliffs-2.jpg",
@@ -132,7 +135,7 @@ const BUILDS = [
     tags: ["Fantasy"],
     glow: "201, 237, 130",
     link: "",
-    bubble: true,
+    bubble: false,
     images: [
       "images/builds/oriental-fantasy-1.jpg",
       "images/builds/oriental-fantasy-2.jpg"
