@@ -65,17 +65,21 @@ const BUILDS = [
   {
     title: "MajestyPVP Spawn",
     date: "2024",
-    note: "",
+    note: "A whole spawn island: the castle, a tavern, a market, hidden caves and the Nether and End spawns!",
     tags: ["Spawn", "Terraforming"],
     glow: "237, 193, 172",
     link: "",
     bubble: true,
+    // wide card across the whole row, with three photos; opens its own page
+    wide: true,
+    page: "majestypvp/",
+    count: 51,
     images: [
-      "images/builds/majestypvp-1.jpg",
-      "images/builds/majestypvp-2.jpg",
-      "images/builds/majestypvp-3.jpg",
-      "images/builds/majestypvp-4.jpg"
-    ]
+      "images/majestypvp/001.jpg",
+      "images/majestypvp/002.jpg",
+      "images/majestypvp/016.jpg"
+    ],
+    glows: ["237, 196, 179", "237, 198, 185", "237, 138, 77"]
   },
   {
     title: "Jade Cliffs Spawn",

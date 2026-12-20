@@ -1,5 +1,8 @@
-// Builds the Riftwood Mansion page from riftwood-data.js.
+// Builds a photo-tour page (Riftwood Mansion, MajestyPVP Spawn) from its data file:
+// riftwood-data.js (RIFTWOOD) or majestypvp-data.js (TOUR).
 // You shouldn't need to edit this file.
+
+const PAGE = typeof TOUR !== "undefined" ? TOUR : { dir: "riftwood", unit: "areas", sections: RIFTWOOD };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -8,7 +11,7 @@ const all = [];   // every photo in page order, for the big view
 const main = document.getElementById("rwSections");
 const index = document.getElementById("rwIndex");
 
-RIFTWOOD.forEach(section => {
+PAGE.sections.forEach(section => {
   const id = slug(section.title);
   index.insertAdjacentHTML("beforeend", `<a href="#${id}">${esc(section.title)}</a>`);
   const el = document.createElement("section");
@@ -18,11 +21,11 @@ RIFTWOOD.forEach(section => {
   const grid = el.querySelector(".rw-grid");
   section.images.forEach(img => {
     const n = all.length;
-    all.push({ src: `../images/riftwood/${img.n}.jpg`, section: section.title, caption: img.caption });
+    all.push({ src: `../images/${PAGE.dir}/${img.n}.jpg`, section: section.title, caption: img.caption });
     const fig = document.createElement("figure");
     fig.className = "rw-photo";
     fig.tabIndex = 0;
-    fig.innerHTML = `<div class="rw-img"><img src="../images/riftwood/${img.n}-thumb.jpg" alt="${esc(img.caption || section.title)}" loading="lazy"></div>${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ""}`;
+    fig.innerHTML = `<div class="rw-img"><img src="../images/${PAGE.dir}/${img.n}-thumb.jpg" alt="${esc(img.caption || section.title)}" loading="lazy"></div>${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ""}`;
     fig.addEventListener("click", () => open(n));
     fig.addEventListener("keydown", e => { if (e.key === "Enter") open(n); });
     grid.appendChild(fig);
@@ -30,7 +33,7 @@ RIFTWOOD.forEach(section => {
   main.appendChild(el);
 });
 
-document.getElementById("rwStats").textContent = `${all.length} photos · ${RIFTWOOD.length} areas`;
+document.getElementById("rwStats").textContent = `${all.length} photos · ${PAGE.sections.length} ${PAGE.unit}`;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---------- "Back up" arrow: shows once the area links are scrolled out of view ----------

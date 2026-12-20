@@ -340,6 +340,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 .lightbox figure { max-width: 92vw; max-height: 90vh; text-align: center; }
 .lightbox { --glow: 255, 200, 140; }   /* set to the opened card's colour by main.js */
 .rw-page .lightbox { --glow: 237, 131, 97; } /* Riftwood page: the Riftwood card's colour */
+.mj-page .lightbox { --glow: 237, 178, 200; } /* MajestyPVP page: cherry blossom pink */
 .lightbox img, .lightbox video {
   max-width: 92vw; max-height: 80vh; border-radius: var(--radius); display: block; margin: 0 auto; background: #000;
   border: 3px solid rgb(var(--glow)); box-sizing: border-box;
@@ -391,7 +392,8 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 .rw-page { --glow: 155, 206, 237; }
 .rw-hero { position: relative; min-height: 78vh; display: flex; flex-direction: column; overflow: hidden; }
 .rw-hero-media { position: absolute; inset: 0; }
-.rw-hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-hero-media video, .rw-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mj-page { --glow: 237, 178, 200; }
 .rw-hero-media::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(rgba(14,11,10,.55), rgba(14,11,10,.35) 40%, var(--bg));

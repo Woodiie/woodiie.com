@@ -7,7 +7,7 @@ function sized(url, size) {
   const m = url.match(/^https:\/\/i\.imgur\.com\/([A-Za-z0-9]+)\.(jpe?g|png|gif|webp)$/);
   if (m) return `https://i.imgur.com/${m[1]}${size}.jpg`;
   // your own files: use the small "-thumb.jpg" copy that sits next to the full image
-  if (/^images\/(builds|riftwood)\/.+\.jpg$/.test(url) && !url.endsWith("-thumb.jpg")) return url.replace(/\.jpg$/, "-thumb.jpg");
+  if (/^images\/(builds|riftwood|majestypvp)\/.+\.jpg$/.test(url) && !url.endsWith("-thumb.jpg")) return url.replace(/\.jpg$/, "-thumb.jpg");
   return url;
 }
 
@@ -38,7 +38,7 @@ SPOTS.forEach((spot, n) => {
     <span class="bubble-img" style="background-image:url('${sized(b.images[0], "l")}')"></span>
     <span class="bubble-label">${esc(b.title)}</span>`;
   el.setAttribute("aria-label", `Open ${b.title}`);
-  el.addEventListener("click", () => openLightbox(index, 0));
+  el.addEventListener("click", () => { if (b.page) location.href = b.page; else openLightbox(index, 0); });
   document.getElementById(side === "left" ? "bubblesLeft" : "bubblesRight").appendChild(el);
 });
 
