@@ -154,6 +154,21 @@ const BUILDS = [
     glows: ["237, 131, 97", "237, 190, 130", "237, 142, 93"]
   },
   {
+    title: "Airship Port",
+    date: "2022",
+    note: "",
+    tags: [],
+    glow: "237, 160, 100",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/airship-port-1.jpg",
+      "images/builds/airship-port-2.jpg",
+      "images/builds/airship-port-3.jpg",
+      "images/builds/airship-port-4.jpg"
+    ]
+  },
+  {
     title: "Calcite Castle",
     date: "2022",
     note: "",
@@ -162,7 +177,12 @@ const BUILDS = [
     link: "",
     bubble: "right-bottom",
     images: [
-      "images/builds/calcite-castle-1.jpg"
+      "images/builds/calcite-castle-1.jpg",
+      "images/builds/calcite-castle-2.jpg",
+      "images/builds/calcite-castle-3.jpg",
+      "images/builds/calcite-castle-4.jpg",
+      "images/builds/calcite-castle-5.jpg",
+      "images/builds/calcite-castle-6.jpg"
     ]
   },
   {
@@ -220,7 +240,13 @@ const BUILDS = [
     link: "",
     bubble: false,
     images: [
-      "images/builds/small-faction-spawn-1.jpg"
+      "images/builds/small-faction-spawn-1.jpg",
+      "images/builds/small-faction-spawn-2.jpg",
+      "images/builds/small-faction-spawn-3.jpg",
+      "images/builds/small-faction-spawn-4.jpg",
+      "images/builds/small-faction-spawn-5.jpg",
+      "images/builds/small-faction-spawn-6.jpg",
+      "images/builds/small-faction-spawn-7.jpg"
     ]
   },
   {
@@ -328,19 +354,6 @@ const BUILDS = [
     ]
   },
   {
-    title: "Oriental Fantasy",
-    date: "",
-    note: "",
-    tags: ["Fantasy"],
-    glow: "201, 237, 130",
-    link: "",
-    bubble: false,
-    images: [
-      "images/builds/oriental-fantasy-1.jpg",
-      "images/builds/oriental-fantasy-2.jpg"
-    ]
-  },
-  {
     title: "Duels Entrance",
     date: "",
     note: "",
@@ -363,6 +376,26 @@ const BUILDS = [
     images: [
       "images/builds/hall-of-fame-1.jpg"
     ]
+  },
+  {
+    title: "Oriental-Fantasy-ish",
+    date: "",
+    note: "",
+    tags: ["Fantasy"],
+    glow: "110, 215, 175",
+    link: "",
+    bubble: false,
+    // wide card across the whole row, showing its first 3 photos
+    wide: true,
+    images: [
+      "images/builds/oriental-ish-1.jpg",
+      "images/builds/oriental-ish-2.jpg",
+      "images/builds/oriental-ish-3.jpg",
+      "images/builds/oriental-ish-4.jpg",
+      "images/builds/oriental-ish-5.jpg",
+      "images/builds/oriental-ish-6.jpg"
+    ],
+    glows: ["110, 215, 175", "120, 220, 180", "110, 205, 170"]
   }
 ];
 
