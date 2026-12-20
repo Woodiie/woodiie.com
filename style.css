@@ -236,6 +236,10 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   filter: blur(12px); opacity: 0; transition: opacity .3s; pointer-events: none;
 }
 .card:hover::before, .card:focus-visible::before { opacity: 1; }
+/* phones/tablets: the same glow, driven by the middle of the screen (main.js) */
+.card.glow-on::before { opacity: 1; }
+.card.glow-on::after { opacity: .8; }
+.card.glow-on .card-inner::after { opacity: 1; }
 .card:hover::after { opacity: .8; }
 .card:hover { box-shadow: 0 16px 44px rgba(0,0,0,.55), 0 0 36px rgba(var(--glow), .18); }
 .card:focus-visible { outline: none; }
@@ -340,15 +344,24 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding: 0 1rem; }
   .bubbles { flex-direction: row; height: auto; justify-content: center; padding: 0 !important; gap: 1rem; }
   .bubbles .bubble-middle { margin: 0; }
-  .bubbles { --base: 80px; }
   .bubbles { align-items: center !important; }
-  .bubbles-left { margin-bottom: .75rem; } .bubbles-right { margin-top: 1.4rem; }
+  .bubbles-right { margin-top: 1rem; }
   .bubble-label { display: none; }
-  .character { height: 40vh; }
+  /* phones: the start page is exactly one screen tall; the character takes whatever
+     space is left between the two bubble rows, so nothing overlaps on any phone */
+  .hero { height: 100vh; height: 100svh; min-height: 0; }
+  .hero .nav { padding-top: 1rem; padding-bottom: .5rem; }
+  .stage { grid-template-rows: auto minmax(0, 1fr) auto; padding-top: .5rem !important; padding-bottom: 0 !important; }
+  .bubbles { --base: clamp(52px, min(20vw, 10.5svh), 84px); }
+  .bubbles-left { margin-bottom: .5rem; }
+  .character-wrap { align-self: stretch; height: auto; min-height: 0; justify-content: flex-end; }
+  .character { flex: 1 1 0; min-height: 0; height: auto; max-height: none; width: 100%; object-fit: contain; }
   .character-shadow { display: none; }
   .bubbles-left { order: 0; } .character-wrap { order: 1; } .bubbles-right { order: 2; }
-  .hero-text { padding-bottom: 4.6rem; }
-  .hero-name { margin-top: .4rem; margin-bottom: 1.6rem; }
+  .hero-text { padding-bottom: 4.9rem; }
+  .hero-name { margin-top: .3rem; margin-bottom: .3rem; }
+  .hero-name .discord { font-size: clamp(1.5rem, 8vw, 2.2rem); }
+  .hero-name p { margin-top: .25rem; }
   .themes { gap: .35rem; margin-top: .6rem; }
   .themes li { font-size: .72rem; padding: .18rem .6rem; }
   .grid { grid-template-columns: 1fr; }

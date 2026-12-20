@@ -279,3 +279,34 @@ document.addEventListener("click", e => {
   const el = to && document.getElementById(to);
   if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant" }));
 })();
+
+// ---------- Phones and tablets (no mouse): glow follows the middle of the screen ----------
+// An imaginary cursor sits in the middle of the screen. As you scroll, the card
+// passing through the middle lights up where the cursor touches it, and the
+// cards just above and below glow along the edge facing the middle.
+if (window.matchMedia("(hover: none)").matches) {
+  let ticking = false;
+  function centreGlow() {
+    ticking = false;
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    for (const card of grid.children) {
+      const r = card.getBoundingClientRect();
+      const near = r.bottom > cy - 320 && r.top < cy + 320;   // close enough to the middle to glow
+      card.classList.toggle("glow-on", near);
+      if (!near) continue;
+      card.style.setProperty("--x", `${cx - r.left}px`);
+      card.style.setProperty("--y", `${Math.max(0, Math.min(r.height, cy - r.top))}px`);
+      // wide card: take the colour of the photo nearest the middle
+      const panels = card.querySelectorAll(".wide-panel");
+      if (panels.length) {
+        let best = null, dist = Infinity;
+        panels.forEach(p => { const pr = p.getBoundingClientRect(), d = Math.abs((pr.top + pr.bottom) / 2 - cy); if (d < dist) { dist = d; best = p; } });
+        if (best && best.dataset.glow) card.style.setProperty("--glow", best.dataset.glow);
+      }
+    }
+  }
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(centreGlow); } };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  queue();
+}
