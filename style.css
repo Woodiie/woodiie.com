@@ -236,10 +236,25 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   filter: blur(12px); opacity: 0; transition: opacity .3s; pointer-events: none;
 }
 .card:hover::before, .card:focus-visible::before { opacity: 1; }
-/* phones/tablets: the same glow, driven by the middle of the screen (main.js) */
-.card.glow-on::before { opacity: 1; }
-.card.glow-on::after { opacity: .8; }
-.card.glow-on .card-inner::after { opacity: 1; }
+/* phones/tablets: a horizontal line across the middle of the screen acts as the cursor (main.js).
+   The glow is a band along that line, so both side edges light up where the line crosses the card. */
+.card.glow-on::before {
+  opacity: 1;
+  background: linear-gradient(180deg,
+    transparent calc(var(--y) - 170px), rgba(var(--glow), .35) calc(var(--y) - 70px),
+    rgba(var(--glow), 1) var(--y),
+    rgba(var(--glow), .35) calc(var(--y) + 70px), transparent calc(var(--y) + 170px));
+}
+.card.glow-on::after {
+  opacity: .8;
+  background: linear-gradient(180deg,
+    transparent calc(var(--y) - 130px), rgba(var(--glow), .75) calc(var(--y) + 4px), transparent calc(var(--y) + 138px));
+}
+.card.glow-on .card-inner::after {
+  opacity: 1;
+  background: linear-gradient(180deg,
+    transparent calc(var(--y) - 220px), rgba(var(--glow), .14) var(--y), transparent calc(var(--y) + 220px));
+}
 .card:hover::after { opacity: .8; }
 .card:hover { box-shadow: 0 16px 44px rgba(0,0,0,.55), 0 0 36px rgba(var(--glow), .18); }
 .card:focus-visible { outline: none; }

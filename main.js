@@ -281,9 +281,9 @@ document.addEventListener("click", e => {
 })();
 
 // ---------- Phones and tablets (no mouse): glow follows the middle of the screen ----------
-// An imaginary cursor sits in the middle of the screen. As you scroll, the card
-// passing through the middle lights up where the cursor touches it, and the
-// cards just above and below glow along the edge facing the middle.
+// An imaginary horizontal line runs across the middle of the screen. As you scroll,
+// the card it crosses lights up in a band along the line (so both side edges glow),
+// and the cards just above and below glow along the edge facing the middle.
 if (window.matchMedia("(hover: none)").matches) {
   let ticking = false;
   function centreGlow() {
