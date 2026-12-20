@@ -306,6 +306,8 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 #about { position: relative; z-index: 1; }
 .about p { max-width: 1000px; font-size: 1.08rem; color: #d9cec5; margin-top: 1rem; }
 .about .contact { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: .6rem; }
+/* an empty line's worth of space above and below the Discord line */
+.about .contact-discord { margin-top: 1.7em; margin-bottom: 1.7em; }
 
 .footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--surface-2); }
 
