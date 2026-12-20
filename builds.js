@@ -46,7 +46,8 @@ const BUILDS = [
     link: "",
     bubble: "left-middle",
     images: [
-      "images/builds/glowing-tree-2025-1.jpg"
+      "images/builds/glowing-tree-2025-1.jpg",
+      "images/builds/glowing-tree-2025-3.jpg"
     ]
   },
   {
@@ -60,6 +61,30 @@ const BUILDS = [
     images: [
       "images/builds/greenhouse-2025-1.jpg",
       "images/builds/glowing-tree-2025-2.jpg"
+    ]
+  },
+  {
+    title: "Random Building",
+    date: "2025",
+    note: "",
+    tags: [],
+    glow: "237, 105, 95",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/random-building-2025-1.jpg"
+    ]
+  },
+  {
+    title: "Random Building",
+    date: "2025",
+    note: "",
+    tags: [],
+    glow: "237, 150, 70",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/random-building-2025-2.jpg"
     ]
   },
   {
@@ -112,7 +137,7 @@ const BUILDS = [
   {
     title: "Riftwood Mansion",
     date: "",
-    note: "139 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
+    note: "145 photos, room by room. Look out for the hidden gnomes telling a story around the mansion!",
     tags: ["Mansion", "Interiors", "Fantasy"],
     glow: "237, 131, 97",
     link: "",
@@ -120,7 +145,7 @@ const BUILDS = [
     // wide card across the whole row, with three photos; opens its own page
     wide: true,
     page: "riftwood/",
-    count: 139,
+    count: 145,
     images: [
       "images/riftwood/000a.jpg",
       "images/riftwood/017.jpg",
@@ -199,15 +224,46 @@ const BUILDS = [
     ]
   },
   {
+    title: "How to Train Your Dragon Inspired Spawn",
+    date: "2020",
+    note: "",
+    tags: ["Spawn"],
+    glow: "237, 206, 128",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/berk-spawn-1.jpg",
+      "images/builds/berk-spawn-2.jpg",
+      "images/builds/berk-spawn-3.jpg",
+      "images/builds/berk-spawn-4.jpg",
+      "images/builds/berk-spawn-5.jpg",
+      "images/builds/berk-spawn-6.jpg",
+      "images/builds/berk-spawn-7.jpg"
+    ]
+  },
+  {
     title: "Towny Spawn",
     date: "2020",
     note: "",
     tags: ["Spawn", "Town"],
-    glow: "161, 194, 237",
+    glow: "149, 189, 237",
     link: "",
     bubble: false,
     images: [
-      "images/builds/towny-spawn-1.jpg"
+      "images/builds/towny-spawn-2.jpg",
+      "images/builds/towny-spawn-1.jpg",
+      "images/builds/towny-spawn-3.jpg",
+      "images/builds/towny-spawn-4.jpg",
+      "images/builds/towny-spawn-5.jpg",
+      "images/builds/towny-spawn-6.jpg",
+      "images/builds/towny-spawn-7.jpg",
+      "images/builds/towny-spawn-8.jpg",
+      "images/builds/towny-spawn-9.jpg",
+      "images/builds/towny-spawn-10.jpg",
+      "images/builds/towny-spawn-11.jpg",
+      "images/builds/towny-spawn-12.jpg",
+      "images/builds/towny-spawn-13.jpg",
+      "images/builds/towny-spawn-14.jpg"
     ]
   },
   {
@@ -257,6 +313,18 @@ const BUILDS = [
     bubble: false,
     images: [
       "images/builds/first-palace-1.jpg"
+    ]
+  },
+  {
+    title: "Random Building",
+    date: "",
+    note: "",
+    tags: [],
+    glow: "200, 110, 95",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/random-building-3.jpg"
     ]
   },
   {

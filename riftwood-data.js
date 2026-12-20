@@ -4,6 +4,7 @@
 //  "n" is the photo number (images/riftwood/NNN.jpg),
 //  "caption" is shown under the photo ("" for none).
 //  Reorder, rename or move photos between sections freely.
+//  "hideInIndex": true leaves a section out of the links at the top.
 // ============================================================
 
 const RIFTWOOD = [
@@ -690,6 +691,36 @@ const RIFTWOOD = [
       {
         "n": "137",
         "caption": "A close-up of the tiny houses and extra storage!"
+      }
+    ]
+  },
+  {
+    "title": "Oh By The Way, I Built It In Survival (With Fly)",
+    "hideInIndex": true,
+    "images": [
+      {
+        "n": "138",
+        "caption": "Shaping the land before the first block went down"
+      },
+      {
+        "n": "139",
+        "caption": "Building it the hard way, in survival!"
+      },
+      {
+        "n": "140",
+        "caption": "The frame going up"
+      },
+      {
+        "n": "141",
+        "caption": ""
+      },
+      {
+        "n": "142",
+        "caption": ""
+      },
+      {
+        "n": "143",
+        "caption": "Getting there: roofs, towers and all the trims"
       }
     ]
   }

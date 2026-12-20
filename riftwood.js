@@ -13,7 +13,7 @@ const index = document.getElementById("rwIndex");
 
 PAGE.sections.forEach(section => {
   const id = slug(section.title);
-  index.insertAdjacentHTML("beforeend", `<a href="#${id}">${esc(section.title)}</a>`);
+  if (!section.hideInIndex) index.insertAdjacentHTML("beforeend", `<a href="#${id}">${esc(section.title)}</a>`);
   const el = document.createElement("section");
   el.className = "rw-section";
   el.id = id;
@@ -33,7 +33,7 @@ PAGE.sections.forEach(section => {
   main.appendChild(el);
 });
 
-document.getElementById("rwStats").textContent = `${all.length} photos · ${PAGE.sections.length} ${PAGE.unit}`;
+document.getElementById("rwStats").textContent = `${all.length} photos · ${PAGE.sections.filter(s => !s.hideInIndex).length} ${PAGE.unit}`;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---------- "Back up" arrow: shows once the area links are scrolled out of view ----------
