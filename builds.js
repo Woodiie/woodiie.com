@@ -170,6 +170,31 @@ const BUILDS = [
     ]
   },
   {
+    title: "Towny Server Spawn",
+    date: "2021",
+    note: "",
+    tags: ["Spawn"],
+    glow: "160, 230, 120",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/towny-server-spawn-2021-1.jpg",
+      "images/builds/towny-server-spawn-2021-2.jpg"
+    ]
+  },
+  {
+    title: "Small Faction Spawn",
+    date: "2021",
+    note: "",
+    tags: ["Spawn"],
+    glow: "161, 210, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/small-faction-spawn-1.jpg"
+    ]
+  },
+  {
     title: "Towny Spawn",
     date: "2020",
     note: "",
@@ -182,15 +207,40 @@ const BUILDS = [
     ]
   },
   {
-    title: "Server Spawn",
-    date: "2019",
+    title: "Towny Server Spawn",
+    date: "2018",
     note: "",
     tags: ["Spawn"],
     glow: "131, 197, 237",
     link: "",
     bubble: false,
+    // wide card across the whole row, showing its first 3 photos
+    wide: true,
     images: [
-      "images/builds/server-spawn-1.jpg"
+      "images/builds/server-spawn-1.jpg",
+      "images/builds/server-spawn-2.jpg",
+      "images/builds/server-spawn-3.jpg",
+      "images/builds/server-spawn-4.jpg",
+      "images/builds/server-spawn-5.jpg",
+      "images/builds/server-spawn-6.jpg",
+      "images/builds/server-spawn-7.jpg",
+      "images/builds/server-spawn-8.jpg",
+      "images/builds/server-spawn-9.jpg"
+    ],
+    glows: ["127, 197, 237", "195, 237, 130", "183, 237, 94"]
+  },
+  {
+    title: "Skyblock Spawn",
+    date: "2018",
+    note: "",
+    tags: ["Spawn"],
+    glow: "176, 211, 237",
+    link: "",
+    bubble: false,
+    images: [
+      "images/builds/skyblock-spawn-1.jpg",
+      "images/builds/skyblock-spawn-2.jpg",
+      "images/builds/skyblock-spawn-3.jpg"
     ]
   },
   {

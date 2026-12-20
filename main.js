@@ -123,7 +123,8 @@ function wideCard(b) {
           ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
           ${tags ? `<div class="tags">${tags}</div>` : ""}
         </div>
-        ${b.page ? `<span class="wide-cta">See all ${count} photos <span aria-hidden="true">→</span></span>` : ""}
+        ${b.page ? `<span class="wide-cta">See all ${count} photos <span aria-hidden="true">→</span></span>`
+                 : count > 1 ? `<span class="wide-cta card-pill">${count} photos</span>` : ""}
       </div>
     </div>`;
   // the glow takes the colour of the photo under the mouse
@@ -131,7 +132,16 @@ function wideCard(b) {
     if (p.dataset.glow) card.style.setProperty("--glow", p.dataset.glow);
   }));
   card.addEventListener("pointerleave", () => b.glow && card.style.setProperty("--glow", b.glow));
-  if (!b.page) card.addEventListener("click", () => openLightbox(BUILDS.indexOf(b), 0));
+  if (!b.page) {
+    // no page of its own: open the big image view, starting at the photo that was clicked
+    card.tabIndex = 0;
+    card.addEventListener("click", e => {
+      const panel = e.target.closest(".wide-panel");
+      const start = panel ? [...card.querySelectorAll(".wide-panel")].indexOf(panel) : 0;
+      openLightbox(BUILDS.indexOf(b), Math.max(0, start));
+    });
+    card.addEventListener("keydown", e => { if (e.key === "Enter") openLightbox(BUILDS.indexOf(b), 0); });
+  }
   return card;
 }
 
