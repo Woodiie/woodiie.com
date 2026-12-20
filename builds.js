@@ -90,7 +90,7 @@ const BUILDS = [
   {
     title: "MajestyPVP Spawn",
     date: "2024",
-    note: "A whole spawn island: the castle, a tavern, a market, hidden caves and the Nether and End spawns!",
+    note: "A whole spawn island: the castle, a tavern, a shop, hidden caves and the Nether and End spawns!",
     tags: ["Spawn", "Terraforming"],
     glow: "237, 193, 172",
     link: "",

@@ -48,7 +48,7 @@ const TOUR = {
         },
         {
           "n": "009",
-          "caption": "A river canyon with caves carved into its walls"
+          "caption": "The ocean cliff edge, with caves carved into the rock"
         }
       ]
     },
@@ -148,7 +148,7 @@ const TOUR = {
         },
         {
           "n": "029",
-          "caption": "Rows of shop stalls along the market walls"
+          "caption": ""
         },
         {
           "n": "030",
@@ -185,7 +185,7 @@ const TOUR = {
         },
         {
           "n": "037",
-          "caption": "The grove seen from a cave by the water"
+          "caption": ""
         }
       ]
     },
@@ -202,7 +202,7 @@ const TOUR = {
         },
         {
           "n": "040",
-          "caption": "Amethyst glowing in a flooded cave"
+          "caption": ""
         },
         {
           "n": "041",
