@@ -124,7 +124,7 @@ const BUILDS = [
   {
     title: "The Hand of Truth",
     date: "2023",
-    note: "A fan video I made for Hat Films!",
+    note: "A fan video I made for Hat Films, animated with the Create Mod!",
     tags: ["Video"],
     glow: "240, 220, 110",
     link: "",
