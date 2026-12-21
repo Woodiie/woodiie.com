@@ -345,6 +345,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 /* small logo after a name, drawn in the text's own colour */
 .ico { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .3em; vertical-align: -.17em; background: currentColor;
   -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.ico-yt { width: 1.2em; }
 
 /* ================= Lightbox ================= */
 .lightbox {
