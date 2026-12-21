@@ -250,9 +250,91 @@ function show() {
   document.getElementById("lbTitle").textContent = sub ? `${b.title} · ${sub}` : b.title;
   document.getElementById("lbCount").textContent = b.images.length > 1 ? `${curImg + 1} / ${b.images.length}` : "";
   const multi = !b.video && b.images.length > 1;
-  document.getElementById("lbPrev").style.display = multi ? "" : "none";
-  document.getElementById("lbNext").style.display = multi ? "" : "none";
+  lightbox.classList.toggle("listmode", multi && phone.matches);
+  if (multi && phone.matches) { showList(b); return; }
+  document.getElementById("lbPrev").style.visibility = multi ? "" : "hidden";
+  document.getElementById("lbNext").style.visibility = multi ? "" : "hidden";
+  setZoom(false);
+  // the row of all photos under the big one, current one highlighted
+  const thumbs = document.getElementById("lbThumbs");
+  if (thumbs.dataset.build !== String(curBuild)) {
+    thumbs.dataset.build = curBuild;
+    thumbs.innerHTML = multi ? b.images.map((src, n) =>
+      `<button class="lb-thumb" type="button" data-n="${n}" aria-label="Photo ${n + 1}"><img src="${esc(sized(src, "m"))}" alt="" loading="lazy"></button>`).join("") : "";
+  }
+  thumbs.querySelectorAll(".lb-thumb").forEach(t => t.classList.toggle("active", +t.dataset.n === curImg));
+  const act = thumbs.querySelector(".lb-thumb.active");
+  if (act) thumbs.scrollTo({ left: act.offsetLeft - thumbs.clientWidth / 2 + act.offsetWidth / 2, behavior: "smooth" });
 }
+
+// Phones: every photo in a column (about 3 on screen); scroll up and down, tap one to zoom in
+const phone = matchMedia("(max-width: 760px)");
+const lbList = document.getElementById("lbList");
+let listObserver = null;
+function showList(b) {
+  lbImg.removeAttribute("src");
+  if (lbList.dataset.build !== String(curBuild)) {
+    lbList.dataset.build = curBuild;
+    lbList.innerHTML = b.images.map((src, n) =>
+      `<div class="lb-item" data-n="${n}"><img src="${esc(sized(src, "l"))}" data-full="${esc(src)}" alt="${esc(b.title)} ${n + 1}" loading="lazy"></div>`).join("");
+    if (listObserver) listObserver.disconnect();
+    // the photo at the top of the list is the "current" one: update the counter
+    listObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        curImg = +en.target.dataset.n;
+        document.getElementById("lbCount").textContent = `${curImg + 1} / ${b.images.length}`;
+        lbList.querySelectorAll(".lb-item").forEach(it => it.classList.toggle("active", it === en.target));
+      });
+    }, { root: lbList, rootMargin: "-8% 0px -88% 0px" });
+    lbList.querySelectorAll(".lb-item").forEach(it => listObserver.observe(it));
+  }
+  const start = lbList.children[curImg];
+  requestAnimationFrame(() => { lbList.scrollTop = start ? start.offsetTop - lbList.children[0].offsetTop : 0; });
+}
+lbList.addEventListener("click", e => {
+  const it = e.target.closest(".lb-item");
+  if (!it) return;
+  e.stopPropagation();
+  const img = it.querySelector("img");
+  const big = !it.classList.contains("big");
+  lbList.querySelectorAll(".lb-item.big").forEach(o => o.classList.remove("big"));
+  if (big) {
+    if (img.src !== new URL(img.dataset.full, location.href).href) img.src = img.dataset.full; // sharper copy for zooming
+    const r = it.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    it.classList.add("big");
+    requestAnimationFrame(() => { it.scrollLeft = x * it.scrollWidth - r.width / 2; });
+  }
+});
+
+// Desktop: click the photo to zoom in, then move the mouse to look around it
+const canZoom = matchMedia("(hover: hover) and (pointer: fine)").matches;
+function setZoom(on) {
+  lightbox.classList.toggle("zoomable", canZoom && !BUILDS[curBuild].video);
+  lightbox.classList.toggle("zoomed", !!on);
+  if (!on) lbImg.style.transformOrigin = "50% 50%";
+}
+function aimZoom(e) {
+  const r = document.getElementById("lbFrame").getBoundingClientRect(); // the frame doesn't grow when zoomed
+  const x = Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100));
+  const y = Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100));
+  lbImg.style.transformOrigin = `${x}% ${y}%`;
+}
+lbImg.addEventListener("click", e => {
+  if (!canZoom) return;
+  e.stopPropagation();
+  const on = !lightbox.classList.contains("zoomed");
+  if (on) aimZoom(e);
+  setZoom(on);
+});
+lbImg.addEventListener("mousemove", e => { if (lightbox.classList.contains("zoomed")) aimZoom(e); });
+lbImg.addEventListener("mouseleave", () => setZoom(false));
+document.getElementById("lbThumbs").addEventListener("click", e => {
+  const t = e.target.closest(".lb-thumb");
+  if (!t) return;
+  e.stopPropagation();
+  curImg = +t.dataset.n; show();
+});
 function step(d) { const n = BUILDS[curBuild].images.length; curImg = (curImg + d + n) % n; show(); }
 function openLightbox(b, i) { curBuild = b; curImg = i; lightbox.style.setProperty("--glow", BUILDS[b].glow || "255, 200, 140"); show(); lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false"); }
 function closeLightbox() { lbVideo.pause(); lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
@@ -260,7 +342,7 @@ function closeLightbox() { lbVideo.pause(); lightbox.classList.remove("open"); l
 document.getElementById("lbClose").onclick = closeLightbox;
 document.getElementById("lbPrev").onclick = e => { e.stopPropagation(); step(-1); };
 document.getElementById("lbNext").onclick = e => { e.stopPropagation(); step(1); };
-lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+lightbox.addEventListener("click", e => { if (e.target === lightbox || e.target.matches(".lb-stage, .lb-row")) closeLightbox(); });
 document.addEventListener("keydown", e => {
   if (!lightbox.classList.contains("open")) return;
   if (e.key === "Escape") closeLightbox();
@@ -320,3 +402,14 @@ if (window.matchMedia("(hover: none)").matches) {
   window.addEventListener("resize", queue);
   queue();
 }
+
+// ---------- Age under the name, worked out from the birthday ----------
+(() => {
+  const el = document.getElementById("heroAge");
+  if (!el) return;
+  const birth = new Date(2001, 0, 20); // 20 January 2001
+  const now = new Date();
+  let age = now.getFullYear() - birth.getFullYear();
+  if (now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) age--;
+  el.textContent = `${age} YRS OLD`;
+})();

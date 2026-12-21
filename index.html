@@ -37,6 +37,7 @@
         <span class="discord-name">woodiie</span>
         <span class="discord-tip"><span class="tip-copy">Copy?</span><span class="tip-done">Copied!</span></span>
       </button>
+      <div class="hero-age" id="heroAge">25 YRS OLD</div>
       <p>A Minecraft Builder</p>
         </div>
       </div>
@@ -101,15 +102,21 @@
   </footer>
 
   <!-- Lightbox (big image view) -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox lb-album" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lbClose" aria-label="Close">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-    <figure>
-      <img id="lbImg" alt="">
-      <video id="lbVideo" controls playsinline preload="metadata"></video>
-      <figcaption><span id="lbTitle"></span> <span class="lb-count" id="lbCount"></span></figcaption>
-    </figure>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+    <div class="lb-stage">
+      <div class="lb-head"><span id="lbTitle"></span><span class="lb-count" id="lbCount"></span></div>
+      <div class="lb-row">
+        <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+        <div class="lb-frame" id="lbFrame">
+          <img id="lbImg" alt="">
+          <video id="lbVideo" controls playsinline preload="metadata"></video>
+        </div>
+        <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+      </div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+      <div class="lb-list" id="lbList"></div>
+    </div>
   </div>
 
   <script src="builds.js"></script>
