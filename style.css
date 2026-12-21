@@ -70,7 +70,8 @@ button { font: inherit; }
 .hero-name { position: relative; z-index: 3; text-align: center; margin-top: .5rem; }
 .hero-name p { color: #d8c9bb; margin-top: .45rem; font-size: clamp(.95rem, 1.4vw, 1.08rem); }
 /* age under the name: half the name's size */
-.hero-age { font-family: var(--pixel); font-size: clamp(.95rem, 2.1vw, 1.5rem); letter-spacing: 1px; line-height: 1; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.6); margin-top: .2rem; }
+.hero-age { font-family: var(--pixel); font-size: clamp(.95rem, 2.1vw, 1.5rem); letter-spacing: 1px; line-height: 1; color: #d8c9bb; text-shadow: 0 4px 30px rgba(0,0,0,.6); margin-top: -.2rem; }
+.hero-age + p { margin-top: 1rem; }
 .character {
   height: calc(var(--col) - clamp(5.6rem, 8.5vw, 6.8rem)); max-height: 620px; width: auto; display: block; position: relative; z-index: 1;
   /* thin warm rim + soft halo, as if lit by the rays from above */
@@ -331,6 +332,15 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 .about .contact-discord { margin-top: 1.7em; margin-bottom: 1.7em; }
 
 .footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--surface-2); }
+.footer p + .disclosure { margin-top: 1.4rem; }
+.footer .disclosure { max-width: 680px; margin: 0 auto .4rem; font-size: .8rem; line-height: 1.6; opacity: .85; }
+.footer .disclosure strong { color: var(--text); font-weight: 600; }
+.footer .disclosure a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer .disclosure a:hover { color: var(--text); }
+.footer .disclosure + .credits { margin-top: 0; margin-bottom: 1rem; }
+/* small logo after a name, drawn in the text's own colour */
+.ico { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .3em; vertical-align: -.17em; background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 
 /* ================= Lightbox ================= */
 .lightbox {
@@ -443,7 +453,8 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .hero-text { padding-bottom: 4.9rem; }
   .hero-name { margin-top: .3rem; margin-bottom: .3rem; }
   .hero-name .discord { font-size: clamp(1.5rem, 8vw, 2.2rem); }
-  .hero-age { font-size: clamp(.75rem, 4vw, 1.1rem); margin-top: .1rem; }
+  .hero-age { font-size: clamp(.75rem, 4vw, 1.1rem); margin-top: -.2rem; }
+  .hero-name .hero-age + p { margin-top: .75rem; }
   .hero-name p { margin-top: .25rem; }
   .themes { gap: .35rem; margin-top: .6rem; }
   .themes li { font-size: .72rem; padding: .18rem .6rem; }
