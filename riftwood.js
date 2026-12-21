@@ -21,7 +21,7 @@ PAGE.sections.forEach(section => {
   const grid = el.querySelector(".rw-grid");
   section.images.forEach(img => {
     const n = all.length;
-    all.push({ src: `../images/${PAGE.dir}/${img.n}.jpg`, section: section.title, caption: img.caption });
+    all.push({ src: `../images/${PAGE.dir}/${img.n}.jpg`, thumb: `../images/${PAGE.dir}/${img.n}-thumb.jpg`, section: section.title, caption: img.caption });
     const fig = document.createElement("figure");
     fig.className = "rw-photo";
     fig.tabIndex = 0;
@@ -58,30 +58,9 @@ document.querySelectorAll("[data-back]").forEach(a => a.addEventListener("click"
   try { sessionStorage.setItem("scrollTo", a.dataset.back); } catch {}
 }));
 
-// ---------- Big image view: arrows go through every photo on the page ----------
-const lightbox = document.getElementById("lightbox");
-const lbImg = document.getElementById("lbImg");
-let cur = 0;
-function show() {
-  const p = all[cur];
-  lbImg.src = p.src;
-  lbImg.alt = p.caption || p.section;
-  document.getElementById("lbTitle").textContent = p.section;
-  document.getElementById("lbCount").textContent = `${cur + 1} / ${all.length}`;
-  document.getElementById("lbCaption").textContent = p.caption || "";
-  // load the neighbours early so flicking through feels instant
-  [cur + 1, cur - 1].forEach(i => { if (all[i]) new Image().src = all[i].src; });
+// ---------- Big photo view: only the photos of the section you opened ----------
+function open(n) {
+  const p = all[n];
+  const items = all.filter(x => x.section === p.section);
+  Album.open({ title: p.section, items, start: items.indexOf(p) });
 }
-function open(n) { cur = n; show(); lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false"); }
-function close() { lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
-function step(d) { cur = (cur + d + all.length) % all.length; show(); }
-document.getElementById("lbClose").onclick = close;
-document.getElementById("lbPrev").onclick = e => { e.stopPropagation(); step(-1); };
-document.getElementById("lbNext").onclick = e => { e.stopPropagation(); step(1); };
-lightbox.addEventListener("click", e => { if (e.target === lightbox) close(); });
-document.addEventListener("keydown", e => {
-  if (!lightbox.classList.contains("open")) return;
-  if (e.key === "Escape") close();
-  if (e.key === "ArrowLeft") step(-1);
-  if (e.key === "ArrowRight") step(1);
-});
