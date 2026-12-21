@@ -75,7 +75,7 @@
     dust = Array.from({ length: count }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: 0.6 + Math.random() * 1.8,
+      r: 0.9 + Math.random() * 1.8,
       vx: (Math.random() - 0.5) * 0.12,
       vy: -0.05 - Math.random() * 0.18,
       tw: Math.random() * Math.PI * 2,
@@ -154,8 +154,9 @@
       ctx.beginPath();
       ctx.fillStyle = `rgba(255, 226, 184, ${Math.min(a, 1)})`;
       if (p.glow > 0.15) { ctx.shadowColor = "rgba(255,210,150,0.9)"; ctx.shadowBlur = 10 * p.glow; } else ctx.shadowBlur = 0;
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
+      // square "pixels", snapped to whole screen pixels so the edges stay crisp
+      const side = Math.max(2, Math.round(r * 2));
+      ctx.fillRect(Math.round(p.x - side / 2), Math.round(p.y - side / 2), side, side);
     }
     ctx.shadowBlur = 0;
     for (const rp of ripples) {

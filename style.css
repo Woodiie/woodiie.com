@@ -73,7 +73,7 @@ button { font: inherit; }
 .hero-age { font-family: var(--pixel); font-size: clamp(.95rem, 2.1vw, 1.5rem); letter-spacing: 1px; line-height: 1; color: #d8c9bb; text-shadow: 0 4px 30px rgba(0,0,0,.6); margin-top: -.2rem; }
 .hero-age + p { margin-top: 1rem; }
 .character {
-  height: calc(var(--col) - clamp(5.6rem, 8.5vw, 6.8rem)); max-height: 620px; width: auto; display: block; position: relative; z-index: 1;
+  height: calc(var(--col) - clamp(5.6rem, 8.5vw, 6.8rem) - 1.3rem); max-height: 600px;  /* 1.3rem: room for the shadow */ width: auto; display: block; position: relative; z-index: 1;
   /* thin warm rim + soft halo, as if lit by the rays from above */
   filter:
     drop-shadow(0 -1px 0 rgba(255, 228, 185, .55))
@@ -83,11 +83,15 @@ button { font: inherit; }
     drop-shadow(0 20px 30px rgba(0,0,0,.5));
   animation: breathe 7s ease-in-out infinite;
 }
-.character-shadow { display: none;
-  position: absolute; bottom: calc(50% - min(31vh, 310px) - 8px); left: 50%; width: 46%; height: 26px;
-  transform: translateX(-50%); border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%);
+.character-shadow { /* soft dark blob under the feet, like a dropped item's shadow in Minecraft */
+  --cw: min(calc((var(--col) - clamp(5.6rem, 8.5vw, 6.8rem)) * .553), 343px);  /* the character's width */
+  width: calc(var(--cw) * .55); height: 1.3rem; flex: none; margin-top: -.15rem; margin-bottom: .15rem;
+  border-radius: 50%; position: relative; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse closest-side, rgba(0,0,0,.85), rgba(0,0,0,.5) 50%, transparent);
+  animation: shadowBreathe 7s ease-in-out infinite;
 }
+/* as the character floats up, the shadow shrinks and fades a little */
+@keyframes shadowBreathe { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .7; } }
 @keyframes breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 /* Bubbles */
@@ -448,7 +452,6 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .bubbles-left { margin-bottom: .5rem; }
   .character-wrap { align-self: stretch; height: auto; min-height: 0; justify-content: flex-end; }
   .character { flex: 1 1 0; min-height: 0; height: auto; max-height: none; width: 100%; object-fit: contain; }
-  .character-shadow { display: none; }
   .bubbles-left { order: 0; } .character-wrap { order: 1; } .bubbles-right { order: 2; }
   .hero-text { padding-bottom: 4.9rem; }
   .hero-name { margin-top: .3rem; margin-bottom: .3rem; }
@@ -462,7 +465,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .wide-strip { grid-template-columns: 1fr; } /* wide card: photos stacked on phones */
 }
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .character, .scroll-hint { animation: none; }
+  .bubble, .character, .character-shadow, .scroll-hint { animation: none; }
   .bubble { transition: none; }
 }
 
