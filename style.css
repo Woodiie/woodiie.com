@@ -29,7 +29,7 @@ button { font: inherit; }
 }
 .hero.no-webgl { background: radial-gradient(ellipse 45% 75% at 50% -5%, rgba(255,215,160,.35) 0%, transparent 70%), var(--bg); }
 #rays, #dust { position: absolute; inset: 0; width: 100%; height: 100%; }
-#rays { mix-blend-mode: screen; }
+#rays { mix-blend-mode: screen; image-rendering: pixelated; }
 #dust { pointer-events: none; }
 .hero::after { /* fade into the page below */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%;

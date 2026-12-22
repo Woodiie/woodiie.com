@@ -1,8 +1,14 @@
 // Light rays + floating dust for the start page.
-// Rays: a small WebGL shader. Dust: a 2D canvas on top.
+// Rays: a small WebGL shader, drawn in square pixels. Dust: a 2D canvas on top.
 // Hover makes nearby dust sparkle, click sends a ripple.
 
 (function () {
+  // The pixel look of the rays:
+  const PIXEL = 4;     // size of one pixel on screen (bigger = chunkier)
+  const BLOCK = 1;     // light is worked out per block of this many pixels (1 = every pixel)
+  const STEPS = 16;    // number of brightness steps (fewer = more visible dot pattern)
+  const DITHER = 1;    // 1 = dot pattern between the steps, 0 = plain bands
+
   const hero = document.querySelector(".hero");
   const glCanvas = document.getElementById("rays");
   const dustCanvas = document.getElementById("dust");
@@ -18,10 +24,14 @@
     const fs = `
       precision mediump float;
       uniform vec2 res; uniform float t; uniform float spin;
+      uniform vec3 look;                                         // BLOCK, STEPS, DITHER
+      // the classic 4x4 dither pattern, 0..1
+      float bayer2(vec2 c){ c = mod(floor(c), 2.); return mod(2.*c.x + 3.*c.y, 4.); }
+      float bayer(vec2 c){ return (4.*bayer2(c) + bayer2(c/2.) + .5) / 16.; }
       float hash(float n){ return fract(sin(n)*43758.5453); }
       float noise(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(hash(i),hash(i+1.),f); }
       void main(){
-        vec2 uv = gl_FragCoord.xy / res;
+        vec2 uv = (floor(gl_FragCoord.xy / look.x) + .5) * look.x / res;
         vec2 src = vec2(0.5, 1.18);                                // light source above the top edge
         vec2 d = uv - src; d.x *= res.x/res.y;
         float ang = atan(d.x, -d.y);                             // 0 = straight down (the cone never moves)
@@ -38,7 +48,9 @@
         float core = exp(-pow(abs(ang)*2.2,2.0)) * exp(-dist*0.7) * 0.5; // soft central glow
         float light = (r*spread*fall*0.85 + core) * (1.0 - smoothstep(0.9, 1.6, dist)*0.6);
         vec3 warm = vec3(1.0, 0.86, 0.66);
-        gl_FragColor = vec4(warm, clamp(light * 0.8, 0., 1.));
+        float glow = clamp(light * 0.8, 0., 1.);
+        glow = floor(glow*look.y + mix(.5, bayer(gl_FragCoord.xy), look.z)) / look.y;
+        gl_FragColor = vec4(warm, glow);
       }`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
@@ -57,6 +69,7 @@
       uTime = gl.getUniformLocation(prog, "t");
       uRes = gl.getUniformLocation(prog, "res");
       uSpin = gl.getUniformLocation(prog, "spin");
+      gl.uniform3f(gl.getUniformLocation(prog, "look"), BLOCK, STEPS, DITHER);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     }
@@ -88,10 +101,10 @@
     const rect = hero.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = rect.width; H = rect.height;
-    for (const c of [glCanvas, dustCanvas]) {
-      c.width = Math.round(W * (c === glCanvas ? Math.min(dpr, 1) : dpr));
-      c.height = Math.round(H * (c === glCanvas ? Math.min(dpr, 1) : dpr));
-    }
+    dustCanvas.width = Math.round(W * dpr); dustCanvas.height = Math.round(H * dpr);
+    // the rays are drawn tiny and enlarged by the browser, which makes the pixels crisp and is also lighter to draw
+    glCanvas.width = Math.ceil(W / PIXEL); glCanvas.height = Math.ceil(H / PIXEL);
+    glCanvas.style.width = glCanvas.width * PIXEL + "px"; glCanvas.style.height = glCanvas.height * PIXEL + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (raysOk) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
     makeDust();
