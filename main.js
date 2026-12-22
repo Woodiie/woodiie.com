@@ -1,17 +1,16 @@
 // Builds the bubbles, the gallery and the lightbox from builds.js.
 // You shouldn't need to edit this file.
 
+// Every build gets an address: woodiie.com/builds/<slug>/<photo number>
+BUILDS.forEach(b => { b.slug = b.slug || slug(b.title); });
+
 // Imgur serves smaller copies if you add a letter to the image id:
-// l = 640px, h = 1024px. For files in images/builds/ the -thumb.jpg copy is used.
+// l = 640px, h = 1024px. For your own files the "-thumb.webp" copy next to the photo is used.
 function sized(url, size) {
   const m = url.match(/^https:\/\/i\.imgur\.com\/([A-Za-z0-9]+)\.(jpe?g|png|gif|webp)$/);
   if (m) return `https://i.imgur.com/${m[1]}${size}.jpg`;
-  // your own files: use the small "-thumb.jpg" copy that sits next to the full image
-  if (/^images\/(builds|riftwood|majestypvp)\/.+\.jpg$/.test(url) && !url.endsWith("-thumb.jpg")) return url.replace(/\.jpg$/, "-thumb.jpg");
-  return url;
+  return at(url.replace(/^(images\/.+?)(-thumb)?\.webp$/, "$1-thumb.webp"));
 }
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- Bubbles on the start page ----------
 // Six spots, three on each side. Builds with a spot name go there;
@@ -38,7 +37,7 @@ SPOTS.forEach((spot, n) => {
     <span class="bubble-img" style="background-image:url('${sized(b.images[0], "l")}')"></span>
     <span class="bubble-label">${esc(b.title)}</span>`;
   el.setAttribute("aria-label", `Open ${b.title}`);
-  el.addEventListener("click", () => { if (b.page) location.href = b.page; else openLightbox(index, 0); });
+  el.addEventListener("click", () => { if (b.page) location.href = pageLink(b.page); else openLightbox(index, 0); });
   document.getElementById(side === "left" ? "bubblesLeft" : "bubblesRight").appendChild(el);
 });
 
@@ -68,7 +67,6 @@ document.querySelectorAll(".bubbles").forEach(col => {
 
 // ---------- Gallery ----------
 const grid = document.getElementById("grid");
-document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("buildCount").textContent = `${BUILDS.length} builds`;
 
 BUILDS.forEach((b, i) => {
@@ -105,14 +103,17 @@ BUILDS.forEach((b, i) => {
 
 // Wide card: spans the whole row, shows three photos, opens its own page.
 function wideCard(b) {
+  // photos are counted here: the ones on its own page if it has one, else the ones on the card
+  const tour = b.page && typeof TOURS !== "undefined" && TOURS[b.page];
+  const count = tour ? tour.sections.reduce((sum, s) => sum + s.images.length, 0) : b.images.length;
+  const note = (b.note || "").replace("{count}", count);
   const card = document.createElement(b.page ? "a" : "article");
   card.className = "card card-wide";
-  if (b.page) card.href = b.page;
+  if (b.page) card.href = pageLink(b.page);
   if (b.glow) card.style.setProperty("--glow", b.glow);
   const tags = (b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
   const panels = b.images.slice(0, 3).map((src, n) =>
     `<div class="wide-panel" data-glow="${esc((b.glows || [])[n] || b.glow || "")}"><img src="${sized(src, "h")}" alt="${esc(b.title)}" loading="lazy"></div>`).join("");
-  const count = b.count || b.images.length;
   card.innerHTML = `
     <div class="card-inner">
       <div class="wide-strip">${panels}</div>
@@ -120,7 +121,7 @@ function wideCard(b) {
         <div>
           ${b.date ? `<span class="card-date">${esc(b.date)}</span>` : ""}
           <h3>${esc(b.title)}</h3>
-          ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ""}
+          ${note ? `<p class="card-note">${esc(note)}</p>` : ""}
           ${tags ? `<div class="tags">${tags}</div>` : ""}
         </div>
         ${b.page ? `<span class="wide-cta">See all ${count} photos <span aria-hidden="true">→</span></span>`
@@ -209,7 +210,7 @@ document.querySelectorAll("[data-discord]").forEach(btn => {
 
   function load() {
     if (v.file) {
-      holder.innerHTML = `<video src="${esc(v.file)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>`;
+      holder.innerHTML = `<video src="${esc(at(v.file))}" ${v.poster ? `poster="${esc(at(v.poster))}"` : ""} autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>`;
     } else {
       const id = encodeURIComponent(v.youtube);
       const start = parseInt(v.start, 10) || 0;
@@ -228,15 +229,21 @@ document.querySelectorAll("[data-discord]").forEach(btn => {
 })();
 
 // ---------- Big photo view (album.js does the work) ----------
-function openLightbox(i, start) {
+const HOME_TITLE = "Woodiie · A Minecraft Builder";
+function openLightbox(i, start) { Album.open(albumFor(i, start)); }
+function albumFor(i, start) {
   const b = BUILDS[i];
   const sub = (b.tags || []).find(t => t === "Interior" || t === "Exterior");
-  Album.open({
+  return {
     title: sub ? `${b.title} · ${sub}` : b.title,
     glow: b.glow || "255, 200, 140",
-    items: b.images.map(src => ({ src, thumb: sized(src, "l") })),
-    start, video: b.video, poster: b.images[0]
-  });
+    items: b.images.map((src, n) => ({
+      src: at(src), thumb: sized(src, "l"), path: `builds/${b.slug}/${n + 1}`,
+      pageTitle: `${b.title}${b.images.length > 1 ? ` ${n + 1}/${b.images.length}` : ""} · Woodiie`
+    })),
+    start, video: b.video && at(b.video), poster: at(b.images[0]),
+    home: { path: "", title: HOME_TITLE }
+  };
 }
 
 // ---------- Clean addresses: no #… in the address bar ----------
@@ -259,6 +266,18 @@ document.addEventListener("click", e => {
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   const el = to && document.getElementById(to);
   if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant" }));
+})();
+
+// ---------- Shared links: /builds/towny-spawn/3 opens that photo ----------
+function photoFromAddress() {
+  const [folder, name, num] = addressPath().split("/");
+  const i = folder === "builds" ? BUILDS.findIndex(b => b.slug === name && !b.page) : -1;
+  return i < 0 ? null : albumFor(i, Math.min(BUILDS[i].images.length, Math.max(1, +num || 1)) - 1);
+}
+(() => {
+  const i = photoFromAddress() ? BUILDS.findIndex(b => b.slug === addressPath().split("/")[1]) : -1;
+  if (i >= 0) grid.children[i].scrollIntoView({ behavior: "instant", block: "center" });   // the card waits behind the photo
+  Album.followAddress(photoFromAddress);
 })();
 
 // ---------- Phones and tablets (no mouse): glow follows the middle of the screen ----------

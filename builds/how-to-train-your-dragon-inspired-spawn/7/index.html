@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  You found the hidden message!
+
+  I have a weird habit of inspecting pages in hopes of finding hidden messages.
+  Unfortunately I've never found one, so I've added my own!
+  Unfortunately there's no cool reward though. :P
+
+  And in case you missed the footer: while I'm far from HTML/CSS & JavaScript
+  illiterate, Claude helped me make this website!
+
+  //Woodiie
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Train Your Dragon Inspired Spawn 7/7 · Woodiie</title>
+  <meta name="description" content="How to Train Your Dragon Inspired Spawn, 2020: a Minecraft build by Woodiie.">
+  <!-- preview -->
+  <meta property="og:site_name" content="woodiie.com">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Train Your Dragon Inspired Spawn 7/7 · Woodiie">
+  <meta property="og:description" content="How to Train Your Dragon Inspired Spawn, 2020: a Minecraft build by Woodiie.">
+  <meta property="og:url" content="https://woodiie.com/builds/how-to-train-your-dragon-inspired-spawn/7">
+  <meta property="og:image" content="https://woodiie.com/images/builds/berk-spawn-7.webp">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1440">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://woodiie.com/">
+  <!-- /preview -->
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../images/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../images/icon-192.png">
+  <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/MinecraftTen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css?v=a6fafd3c">
+  <!-- made by tools/update_site.py: changes here are overwritten -->
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <canvas id="rays" aria-hidden="true"></canvas>
+    <canvas id="dust" aria-hidden="true"></canvas>
+
+    <nav class="nav">
+      <a href="#top" class="logo">Woodiie</a>
+      <a href="https://www.youtube.com/@TheWoodiie" class="nav-youtube" target="_blank" rel="noopener" aria-label="Woodiie on YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span>YouTube</span>
+      </a>
+    </nav>
+
+    <div class="stage">
+      <div class="bubbles bubbles-left" id="bubblesLeft"></div>
+      <div class="character-wrap">
+        <img src="../../../images/character.png" alt="Woodiie's Minecraft character" class="character">
+        <div class="character-shadow"></div>
+        <div class="hero-name">
+      <button class="discord" type="button" data-discord="woodiie" aria-label="Discord: woodiie. Click to copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+        <span class="discord-name">woodiie</span>
+        <span class="discord-tip"><span class="tip-copy">Copy?</span><span class="tip-done">Copied!</span></span>
+      </button>
+      <div class="hero-age" id="heroAge">25 YRS OLD</div>
+      <p>A Minecraft Builder</p>
+        </div>
+      </div>
+      <div class="bubbles bubbles-right" id="bubblesRight"></div>
+    </div>
+
+    <div class="hero-text">
+      <!-- Themes you build: add, remove or reorder freely -->
+      <ul class="themes" aria-label="Themes I build">
+        <li>Spawns</li>
+        <li>Fantasy</li>
+        <li>Castles</li>
+        <li>Medieval</li>
+        <li>Terraforming</li>
+        <li>Organics</li>
+        <li>Interiors</li>
+      </ul>
+    </div>
+
+    <a href="#builds" class="scroll-hint" aria-label="Scroll to builds">
+      <span>Builds</span>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <div class="builds-area">
+      <div class="video-bg" id="videoBg" aria-hidden="true"></div>
+      <section id="builds" class="section">
+        <div class="section-head">
+          <h2>Builds</h2>
+          <p class="muted" id="buildCount"></p>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </div>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <p>
+        I'm Woodiie, a Minecraft builder. I build whatever catches my imagination or is within my capabilities
+        when requested, primarily focusing on server spawns and integrating them well to the server's needs.
+      </p>
+      <p class="contact contact-discord">Think I'm the right person for the job? Just add me on Discord:
+        <button class="discord discord-small" type="button" data-discord="woodiie" aria-label="Discord: woodiie. Click to copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          <span class="discord-name">woodiie</span>
+          <span class="discord-tip"><span class="tip-copy">Copy?</span><span class="tip-done">Copied!</span></span>
+        </button>
+      </p>
+      <p class="contact">Also, I might have a video or two on my channel:
+        <a class="youtube-link" href="https://www.youtube.com/@TheWoodiie" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>@TheWoodiie</span>
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <!-- footer: shared by all pages, edit tools/parts/footer.html -->
+    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico ico-claude" aria-hidden="true"></span></p>
+    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico ico-blender" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
+    <p>© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
+    <!-- /footer -->
+  </footer>
+
+  <script src="../../../shared.js?v=48541f58"></script>
+  <!-- tours: the pages' photo lists, for counting -->
+  <script src="../../../majestypvp-data.js?v=922d476d"></script>
+  <script src="../../../riftwood-data.js?v=74bebadc"></script>
+  <!-- /tours -->
+  <script src="../../../builds.js?v=191c1d91"></script>
+  <script src="../../../rays.js?v=d697eebe"></script>
+  <script src="../../../album.js?v=3eb61e1f"></script>
+  <script src="../../../main.js?v=195bc48f"></script>
+</body>
+</html>

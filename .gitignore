@@ -3,3 +3,11 @@
 videos/Riftwood_Mansion_Walkthrough.mp4
 videos/Riftwood_Background.mp4
 images/builds/riftwood_mansion/
+
+# Originals waiting for update-site.bat, and the ones it already used
+new-screenshots/*
+!new-screenshots/README.txt
+__pycache__/
+
+# Holds the one-time update from Claude; removes itself after use
+_update/

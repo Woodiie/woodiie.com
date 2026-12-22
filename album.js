@@ -2,7 +2,11 @@
 // Riftwood / MajestyPVP pages. It builds its own HTML, so pages only need
 // <script src="album.js"></script> and then call:
 //
-//   Album.open({ title, items: [{ src, thumb, caption }], start, glow, video, poster })
+//   Album.open({ title, items: [{ src, thumb, caption, path, pageTitle }], start, glow, video, poster, home })
+//
+// path is the photo's own address (e.g. "riftwood/grand-hall/3"): the address bar shows it
+// while the photo is open, so the link can be copied and shared. home = { path, title } is
+// the address and tab title to go back to when the viewer closes.
 //
 // Desktop: title + "1 / 6" above, big photo with arrows beside it, a row of all
 //          photos below. Click the photo to zoom in, move the mouse to look around.
@@ -11,8 +15,6 @@
 // You shouldn't need to edit this file.
 
 const Album = (() => {
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
   document.body.insertAdjacentHTML("beforeend", `
   <div class="lightbox lb-album" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lbClose" aria-label="Close">×</button>
@@ -37,16 +39,51 @@ const Album = (() => {
   const thumbs = $("lbThumbs"), list = $("lbList");
   const phone = matchMedia("(max-width: 760px)");
   const canZoom = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let A = null, cur = 0, observer = null;
+  let A = null, cur = 0, observer = null, holdList = false;
+  let pushed = false, lookup = () => null;   // pushed: opening the viewer added a step to the browser's history
 
-  function open(opts) {
+  // Put the current photo's address in the address bar ("pushState" = new step, "replaceState" = same step)
+  function setAddress(how, path, title) {
+    if (title) document.title = title;
+    if (path === undefined || location.protocol === "file:") return;
+    try { history[how](null, "", ROOT + path); } catch {}   // browsers limit how often this may happen
+  }
+  const showAddress = (how = "replaceState") => setAddress(how, A.items[cur].path, A.items[cur].pageTitle);
+  let addressTimer;
+  const showAddressSoon = () => { clearTimeout(addressTimer); addressTimer = setTimeout(() => isOpen() && showAddress(), 250); };
+  const isOpen = () => box.classList.contains("open");
+
+  // fromAddress: the visitor arrived with the photo's link, so the address is already right
+  function open(opts, fromAddress) {
     A = opts; cur = opts.start || 0;
     box.style.setProperty("--glow", opts.glow || getComputedStyle(box).getPropertyValue("--glow") || "255, 200, 140");
     thumbs.innerHTML = ""; list.innerHTML = ""; thumbs.dataset.ready = list.dataset.ready = "";
     show();
     box.classList.add("open"); box.setAttribute("aria-hidden", "false");
+    pushed = !fromAddress && location.protocol !== "file:";
+    showAddress(fromAddress ? "replaceState" : "pushState");
   }
-  function close() { video.pause(); box.classList.remove("open"); box.setAttribute("aria-hidden", "true"); }
+  function hide() {
+    clearTimeout(addressTimer);
+    video.pause(); box.classList.remove("open"); box.setAttribute("aria-hidden", "true");
+    if (A.home) document.title = A.home.title;
+  }
+  function close() {
+    if (!isOpen()) return;
+    hide();
+    if (pushed) { pushed = false; history.back(); }
+    else if (A.home) setAddress("replaceState", A.home.path);
+  }
+  // Open the photo in the address, now and when the browser's back/forward buttons are used
+  function followAddress(fn) {
+    lookup = fn;
+    const now = lookup();
+    if (now) open(now, true);
+    addEventListener("popstate", () => {
+      const photo = lookup();
+      if (photo) open(photo, true); else if (isOpen()) { pushed = false; hide(); }
+    });
+  }
 
   function show() {
     const items = A.items, it = items[cur], multi = !A.video && items.length > 1;
@@ -58,7 +95,7 @@ const Album = (() => {
     if (A.video) {
       img.style.display = "none"; video.style.display = "";
       video.poster = A.poster || "";
-      if (video.getAttribute("src") !== encodeURI(A.video)) video.src = encodeURI(A.video);
+      if (video.getAttribute("src") !== A.video) video.src = A.video;
       video.play().catch(() => {});
     } else {
       video.pause(); video.removeAttribute("src"); video.load(); video.style.display = "none";
@@ -78,7 +115,7 @@ const Album = (() => {
     const act = thumbs.querySelector(".lb-thumb.active");
     if (act) thumbs.scrollTo({ left: act.offsetLeft - thumbs.clientWidth / 2 + act.offsetWidth / 2, behavior: "smooth" });
   }
-  function step(d) { const n = A.items.length; cur = (cur + d + n) % n; show(); }
+  function step(d) { const n = A.items.length; cur = (cur + d + n) % n; show(); showAddressSoon(); }
 
   // ----- Phones: the scrolling column -----
   function showList() {
@@ -90,16 +127,22 @@ const Album = (() => {
       if (observer) observer.disconnect();
       // the photo at the top of the list is the "current" one: update the counter
       observer = new IntersectionObserver(entries => entries.forEach(en => {
-        if (!en.isIntersecting) return;
+        if (!en.isIntersecting || holdList) return;
         cur = +en.target.dataset.n;
-        $("lbCount").textContent = `${cur + 1} / ${A.items.length}`;
-        list.querySelectorAll(".lb-item").forEach(x => x.classList.toggle("active", x === en.target));
+        markCurrent(); showAddressSoon();
       }), { root: list, rootMargin: "-8% 0px -88% 0px" });
       list.querySelectorAll(".lb-item").forEach(x => observer.observe(x));
     }
+    holdList = true;   // keep the opened photo as the current one until the visitor scrolls
+    markCurrent();
     const start = list.children[cur];
     requestAnimationFrame(() => { list.scrollTop = start ? start.offsetTop - list.children[0].offsetTop : 0; });
   }
+  function markCurrent() {
+    $("lbCount").textContent = `${cur + 1} / ${A.items.length}`;
+    list.querySelectorAll(".lb-item").forEach((x, n) => x.classList.toggle("active", n === cur));
+  }
+  ["touchmove", "wheel"].forEach(ev => list.addEventListener(ev, () => { holdList = false; }, { passive: true }));
   list.addEventListener("click", e => {
     const it = e.target.closest(".lb-item");
     if (!it) return;
@@ -140,7 +183,7 @@ const Album = (() => {
     const t = e.target.closest(".lb-thumb");
     if (!t) return;
     e.stopPropagation();
-    cur = +t.dataset.n; show();
+    cur = +t.dataset.n; show(); showAddressSoon();
   });
 
   $("lbClose").onclick = close;
@@ -148,7 +191,7 @@ const Album = (() => {
   $("lbNext").onclick = e => { e.stopPropagation(); step(1); };
   box.addEventListener("click", e => { if (e.target === box || e.target.matches(".lb-stage, .lb-row")) close(); });
   document.addEventListener("keydown", e => {
-    if (!box.classList.contains("open")) return;
+    if (!isOpen()) return;
     if (e.key === "Escape") close();
     if (A.items.length > 1 && !box.classList.contains("listmode")) {
       if (e.key === "ArrowLeft") step(-1);
@@ -156,5 +199,5 @@ const Album = (() => {
     }
   });
 
-  return { open, close };
+  return { open, close, followAddress };
 })();

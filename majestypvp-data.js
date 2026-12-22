@@ -1,15 +1,25 @@
 // ============================================================
-//  MAJESTYPVP SPAWN page: chapters and photos.
-//  Works just like riftwood-data.js: each chapter has a title
-//  (shown in Minecraft Ten) and its photos.
-//  "n" is the photo number (images/majestypvp/NNN.jpg),
+//  MAJESTYPVP SPAWN page: sections and photos.
+//  Each section has a title (shown in Minecraft Ten) and its photos.
+//  "n" is the photo's file name (images/majestypvp/<n>.webp),
 //  "caption" is shown under the photo ("" for none).
-//  Reorder, rename or move photos between chapters freely.
+//  Reorder, rename or move photos between sections freely, then run
+//  update-site.bat to refresh the links (woodiie.com/majestypvp/<section>/3).
+//  "slug" (optional) is a shorter name for a section's links.
+//  "hideInIndex": true leaves a section out of the links at the top.
+//  Photos are counted automatically, here and on the main page's card.
 // ============================================================
 
-const TOUR = {
-  dir: "majestypvp",   // folder inside images/
-  unit: "chapters",    // word used in "51 photos · 9 chapters"
+var TOURS = TOURS || {};
+
+TOURS.majestypvp = {
+  title: "MajestyPVP Spawn",
+  description: "MajestyPVP Spawn: a chapter-by-chapter tour of a Minecraft server spawn by Woodiie.",
+  unit: "chapters",          // word used in "51 photos · 9 chapters"
+  glow: "237, 178, 200",     // border and glow of the big photo view
+  accent: "237, 178, 200",   // highlight colour of the page itself
+  hero: { image: "images/majestypvp/hero.webp" },
+  preview: "images/majestypvp/002.webp",                        // picture shown when the page is shared
   sections: [
     {
       "title": "The Island",

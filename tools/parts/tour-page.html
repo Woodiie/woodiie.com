@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{{hidden-message}}<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · Woodiie</title>
+  <meta name="description" content="{{description}}">
+  <!-- preview --><!-- /preview -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/MinecraftTen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="rw-page" data-tour="{{key}}"{{accent}}>
+
+  <header class="rw-hero">
+    <div class="rw-hero-media" aria-hidden="true">
+      {{hero}}
+    </div>
+    <nav class="nav">
+      <a href="./" class="logo">Woodiie</a>
+      <a href="https://www.youtube.com/@TheWoodiie" class="nav-youtube" target="_blank" rel="noopener" aria-label="Woodiie on YouTube">
+        {{youtube-icon}}
+        <span>YouTube</span>
+      </a>
+    </nav>
+    <div class="rw-hero-text">
+      <a href="./" class="rw-back" data-back="builds"><span aria-hidden="true">←</span> All builds</a>
+      <h1>{{title}}</h1>
+      <p id="rwStats"></p>
+      <nav class="rw-index" id="rwIndex" aria-label="All {{unit}}"></nav>
+{{walkthrough}}    </div>
+  </header>
+
+  <main id="rwSections"></main>
+
+  <!-- back up to the links at the top -->
+  <a href="#rwIndex" class="rw-top" id="rwTop" aria-label="Back up to all {{unit}}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+  </a>
+
+  <footer class="footer">
+    <p><a href="./" class="rw-back" data-back="builds"><span aria-hidden="true">←</span> Back to all builds</a></p>
+{{footer}}  </footer>
+
+  <script src="shared.js"></script>
+  <script src="{{key}}-data.js"></script>
+  <script src="album.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>

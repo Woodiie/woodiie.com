@@ -17,18 +17,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MajestyPVP Spawn · Woodiie</title>
   <meta name="description" content="MajestyPVP Spawn: a chapter-by-chapter tour of a Minecraft server spawn by Woodiie.">
+  <!-- preview -->
+  <meta property="og:site_name" content="woodiie.com">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MajestyPVP Spawn · Woodiie">
+  <meta property="og:description" content="MajestyPVP Spawn: a chapter-by-chapter tour of a Minecraft server spawn by Woodiie.">
+  <meta property="og:url" content="https://woodiie.com/majestypvp">
+  <meta property="og:image" content="https://woodiie.com/images/majestypvp/002.webp">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1440">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview -->
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../images/icon-192.png">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="preload" href="../fonts/MinecraftTen.woff2?v=2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=a6fafd3c">
+  <!-- made by tools/update_site.py: changes here are overwritten -->
 </head>
-<body class="rw-page mj-page">
+<body class="rw-page" data-tour="majestypvp" style="--glow: 237, 178, 200">
 
   <header class="rw-hero">
     <div class="rw-hero-media" aria-hidden="true">
-      <img src="../images/majestypvp/hero.jpg" alt="">
+      <img src="../images/majestypvp/hero.webp" alt="">
     </div>
     <nav class="nav">
       <a href="../" class="logo">Woodiie</a>
@@ -41,27 +53,27 @@
       <a href="../" class="rw-back" data-back="builds"><span aria-hidden="true">←</span> All builds</a>
       <h1>MajestyPVP Spawn</h1>
       <p id="rwStats"></p>
-      <nav class="rw-index" id="rwIndex" aria-label="Chapters of the spawn"></nav>
+      <nav class="rw-index" id="rwIndex" aria-label="All chapters"></nav>
     </div>
   </header>
 
   <main id="rwSections"></main>
 
-  <!-- back up to the area links -->
-  <a href="#rwIndex" class="rw-top" id="rwTop" aria-label="Back up to the chapters">
+  <!-- back up to the links at the top -->
+  <a href="#rwIndex" class="rw-top" id="rwTop" aria-label="Back up to all chapters">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
   </a>
 
   <footer class="footer">
     <p><a href="../" class="rw-back" data-back="builds"><span aria-hidden="true">←</span> Back to all builds</a></p>
-    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico" style="--ico: url('../images/icons/claude.png')" aria-hidden="true"></span></p>
-    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" style="--ico: url('../images/icons/reactbits.png')" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico" style="--ico: url('../images/icons/blender.png')" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" style="--ico: url('../images/icons/youtube.svg')" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
-    <p style="margin-top:.6rem">© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
+    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico ico-claude" aria-hidden="true"></span></p>
+    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico ico-blender" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
+    <p>© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
   </footer>
 
-  <!-- Lightbox (big image view) -->
-  <script src="../majestypvp-data.js"></script>
-  <script src="../album.js"></script>
-  <script src="../riftwood.js"></script>
+  <script src="../shared.js?v=48541f58"></script>
+  <script src="../majestypvp-data.js?v=922d476d"></script>
+  <script src="../album.js?v=3eb61e1f"></script>
+  <script src="../tour.js?v=0137b3ea"></script>
 </body>
 </html>

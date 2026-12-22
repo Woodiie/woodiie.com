@@ -17,12 +17,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Woodiie · A Minecraft Builder</title>
   <meta name="description" content="A portfolio of Minecraft builds by Woodiie.">
+  <!-- preview -->
+  <meta property="og:site_name" content="woodiie.com">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Woodiie · A Minecraft Builder">
+  <meta property="og:description" content="A portfolio of Minecraft builds by Woodiie.">
+  <meta property="og:url" content="https://woodiie.com/">
+  <meta property="og:image" content="https://woodiie.com/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/MinecraftTen.woff2?v=2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=a6fafd3c">
 </head>
 <body>
 
@@ -110,17 +121,21 @@
   </main>
 
   <footer class="footer">
-    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico" style="--ico: url('images/icons/claude.png')" aria-hidden="true"></span></p>
-    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" style="--ico: url('images/icons/reactbits.png')" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico" style="--ico: url('images/icons/blender.png')" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" style="--ico: url('images/icons/youtube.svg')" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
+    <!-- footer: shared by all pages, edit tools/parts/footer.html -->
+    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico ico-claude" aria-hidden="true"></span></p>
+    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico ico-blender" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
     <p>© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
+    <!-- /footer -->
   </footer>
 
-  <!-- Lightbox (big image view) -->
-  </div>
-
-  <script src="builds.js"></script>
-  <script src="rays.js"></script>
-  <script src="album.js"></script>
-  <script src="main.js"></script>
+  <script src="shared.js?v=48541f58"></script>
+  <!-- tours: the pages' photo lists, for counting -->
+  <script src="majestypvp-data.js?v=922d476d"></script>
+  <script src="riftwood-data.js?v=74bebadc"></script>
+  <!-- /tours -->
+  <script src="builds.js?v=191c1d91"></script>
+  <script src="rays.js?v=d697eebe"></script>
+  <script src="album.js?v=3eb61e1f"></script>
+  <script src="main.js?v=195bc48f"></script>
 </body>
 </html>

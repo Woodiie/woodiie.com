@@ -342,10 +342,14 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 .footer .disclosure a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer .disclosure a:hover { color: var(--text); }
 .footer .disclosure + .credits { margin-top: 0; margin-bottom: 1rem; }
+.rw-page .footer p:last-child { margin-top: .6rem; }
 /* small logo after a name, drawn in the text's own colour */
 .ico { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .3em; vertical-align: -.17em; background: currentColor;
-  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
-.ico-yt { width: 1.2em; }
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.ico-claude { -webkit-mask-image: url("images/icons/claude.png"); mask-image: url("images/icons/claude.png"); }
+.ico-reactbits { -webkit-mask-image: url("images/icons/reactbits.png"); mask-image: url("images/icons/reactbits.png"); }
+.ico-blender { -webkit-mask-image: url("images/icons/blender.png"); mask-image: url("images/icons/blender.png"); }
+.ico-yt { width: 1.2em; -webkit-mask-image: url("images/icons/youtube.svg"); mask-image: url("images/icons/youtube.svg"); }
 
 /* ================= Lightbox ================= */
 .lightbox {
@@ -355,9 +359,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
 }
 .lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox figure { max-width: 92vw; max-height: 90vh; text-align: center; }
-.lightbox { --glow: 255, 200, 140; }   /* set to the opened card's colour by main.js */
-.rw-page .lightbox { --glow: 237, 131, 97; } /* Riftwood page: the Riftwood card's colour */
-.mj-page .lightbox { --glow: 237, 178, 200; } /* MajestyPVP page: cherry blossom pink */
+.lightbox { --glow: 255, 200, 140; }   /* set to the opened card's or page's colour by album.js */
 .lightbox img, .lightbox video {
   max-width: 92vw; max-height: 80vh; border-radius: var(--radius); display: block; margin: 0 auto; background: #000;
   border: 3px solid rgb(var(--glow)); box-sizing: border-box;
@@ -433,6 +435,7 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .lb-album img { max-width: calc(100vw - 5.5rem); max-height: 62vh; }
   .lb-album video { width: calc(100vw - 5.5rem); }
   .lb-album .lb-head { padding: 0 3rem; }
+  .lb-close { top: -.35rem; right: .2rem; }   /* level with the title, clear of the photos */
   .lb-thumb { width: 72px; }
 }
 
@@ -470,12 +473,11 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.8rem, 3.4vw
   .bubble { transition: none; }
 }
 
-/* ================= Riftwood Mansion page ================= */
-.rw-page { --glow: 155, 206, 237; }
+/* ================= Photo-tour pages (Riftwood Mansion, MajestyPVP) ================= */
+.rw-page { --glow: 155, 206, 237; }   /* a page can have its own: "accent" in its data file */
 .rw-hero { position: relative; min-height: 78vh; display: flex; flex-direction: column; overflow: hidden; }
 .rw-hero-media { position: absolute; inset: 0; }
 .rw-hero-media video, .rw-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mj-page { --glow: 237, 178, 200; }
 .rw-hero-media::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(rgba(14,11,10,.55), rgba(14,11,10,.35) 40%, var(--bg));

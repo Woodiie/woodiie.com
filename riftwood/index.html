@@ -17,14 +17,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riftwood Mansion · Woodiie</title>
   <meta name="description" content="Riftwood Mansion: a room-by-room tour of a Minecraft mansion by Woodiie.">
+  <!-- preview -->
+  <meta property="og:site_name" content="woodiie.com">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Riftwood Mansion · Woodiie">
+  <meta property="og:description" content="Riftwood Mansion: a room-by-room tour of a Minecraft mansion by Woodiie.">
+  <meta property="og:url" content="https://woodiie.com/riftwood">
+  <meta property="og:image" content="https://woodiie.com/images/riftwood/000a.webp">
+  <meta property="og:image:width" content="2558">
+  <meta property="og:image:height" content="1278">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview -->
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../images/icon-192.png">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="preload" href="../fonts/MinecraftTen.woff2?v=2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=a6fafd3c">
+  <!-- made by tools/update_site.py: changes here are overwritten -->
 </head>
-<body class="rw-page">
+<body class="rw-page" data-tour="riftwood">
 
   <header class="rw-hero">
     <div class="rw-hero-media" aria-hidden="true">
@@ -41,7 +53,7 @@
       <a href="../" class="rw-back" data-back="builds"><span aria-hidden="true">←</span> All builds</a>
       <h1>Riftwood Mansion</h1>
       <p id="rwStats"></p>
-      <nav class="rw-index" id="rwIndex" aria-label="Areas of the mansion"></nav>
+      <nav class="rw-index" id="rwIndex" aria-label="All areas"></nav>
       <a class="rw-video" href="https://www.youtube.com/watch?v=c_rUnjPkbFg" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         <span>Full Walkthrough Video</span>
@@ -51,21 +63,21 @@
 
   <main id="rwSections"></main>
 
-  <!-- back up to the area links -->
-  <a href="#rwIndex" class="rw-top" id="rwTop" aria-label="Back up to the areas">
+  <!-- back up to the links at the top -->
+  <a href="#rwIndex" class="rw-top" id="rwTop" aria-label="Back up to all areas">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
   </a>
 
   <footer class="footer">
     <p><a href="../" class="rw-back" data-back="builds"><span aria-hidden="true">←</span> Back to all builds</a></p>
-    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico" style="--ico: url('../images/icons/claude.png')" aria-hidden="true"></span></p>
-    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" style="--ico: url('../images/icons/reactbits.png')" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico" style="--ico: url('../images/icons/blender.png')" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" style="--ico: url('../images/icons/youtube.svg')" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
-    <p style="margin-top:.6rem">© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
+    <p class="disclosure"><strong>AI Disclosure:</strong> This site was built with the help of Claude<span class="ico ico-claude" aria-hidden="true"></span></p>
+    <p class="disclosure credits"><strong>Credits:</strong> Card glow and light rays inspired by <a href="https://reactbits.dev/components/spotlight-card" target="_blank" rel="noopener">Spotlight Card</a> and <a href="https://reactbits.dev/backgrounds/particle-rays" target="_blank" rel="noopener">Particle Rays</a> from React Bits<span class="ico ico-reactbits" aria-hidden="true"></span><br>Character rendered in Blender<span class="ico ico-blender" aria-hidden="true"></span> with the Ice Cube rig by <a href="https://www.youtube.com/@DarthLilo" target="_blank" rel="noopener">DarthLilo</a><span class="ico ico-yt" aria-hidden="true"></span><br>All builds are 100% my own work.</p>
+    <p>© <span id="year"></span> Woodiie · Not affiliated with Mojang or Microsoft.</p>
   </footer>
 
-  <!-- Lightbox (big image view) -->
-  <script src="../riftwood-data.js"></script>
-  <script src="../album.js"></script>
-  <script src="../riftwood.js"></script>
+  <script src="../shared.js?v=48541f58"></script>
+  <script src="../riftwood-data.js?v=74bebadc"></script>
+  <script src="../album.js?v=3eb61e1f"></script>
+  <script src="../tour.js?v=0137b3ea"></script>
 </body>
 </html>
